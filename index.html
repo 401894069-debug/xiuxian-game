@@ -772,17 +772,17 @@ const SECTS = [
 const REALM_LAYERS = ['一层','二层','三层','四层','五层','六层','七层','八层','九层','十层'];
 function realmLayers(){ return REALM_LAYERS.slice(); }
 const REALMS = [
-  { id:'lianqi',   name:'练气期', layers:realmLayers(), need:10,  clear:3,  color:'#79e6c0', desc:'引气入体，凡胎初蜕' },
-  { id:'zhuji',    name:'筑基期', layers:realmLayers(), need:16,  clear:5,  color:'#6aa9ff', desc:'筑下道基，可造聚灵阵' },
-  { id:'jiedan',   name:'结丹期', layers:realmLayers(), need:24,  clear:6,  color:'#ff9f4a', desc:'丹田凝丹，丹火自生' },
-  { id:'jindan',   name:'金丹期', layers:realmLayers(), need:36,  clear:6,  color:'#ffd36e', desc:'一粒金丹吞入腹，始知我命不由天' },
-  { id:'yuanying', name:'元婴期', layers:realmLayers(), need:48,  clear:7,  color:'#bb8cff', desc:'元婴出窍，寿元大增' },
-  { id:'fanxu',    name:'返虚期', layers:realmLayers(), need:64,  clear:7,  color:'#7fd4ff', desc:'炼神返虚，形神俱妙' },
-  { id:'dacheng',  name:'大成期', layers:realmLayers(), need:80,  clear:8,  color:'#ffb36e', desc:'道法大成，举手投足皆天威' },
-  { id:'huashen',  name:'化神期', layers:realmLayers(), need:96,  clear:8,  color:'#ff9e6e', desc:'神游太虚，一念千里' },
-  { id:'heti',     name:'合体期', layers:realmLayers(), need:112, clear:9,  color:'#ff8f7a', desc:'神形合一，与道相合' },
-  { id:'banshen',  name:'半神',   layers:realmLayers(), need:128, clear:9,  color:'#ff6f8f', desc:'半步神明，只差一线' },
-  { id:'chengshen',name:'成神',   layers:realmLayers(), need:144, clear:10, color:'#ff8bc8', desc:'功德圆满，神位可期' },
+  { id:'lianqi',   name:'练气期', layers:realmLayers(), need:30,  clear:3,  color:'#79e6c0', desc:'引气入体，凡胎初蜕' },
+  { id:'zhuji',    name:'筑基期', layers:realmLayers(), need:60,  clear:5,  color:'#6aa9ff', desc:'筑下道基，可造聚灵阵' },
+  { id:'jiedan',   name:'结丹期', layers:realmLayers(), need:100,  clear:6,  color:'#ff9f4a', desc:'丹田凝丹，丹火自生' },
+  { id:'jindan',   name:'金丹期', layers:realmLayers(), need:160,  clear:6,  color:'#ffd36e', desc:'一粒金丹吞入腹，始知我命不由天' },
+  { id:'yuanying', name:'元婴期', layers:realmLayers(), need:240,  clear:7,  color:'#bb8cff', desc:'元婴出窍，寿元大增' },
+  { id:'fanxu',    name:'返虚期', layers:realmLayers(), need:340,  clear:7,  color:'#7fd4ff', desc:'炼神返虚，形神俱妙' },
+  { id:'dacheng',  name:'大成期', layers:realmLayers(), need:460,  clear:8,  color:'#ffb36e', desc:'道法大成，举手投足皆天威' },
+  { id:'huashen',  name:'化神期', layers:realmLayers(), need:600,  clear:8,  color:'#ff9e6e', desc:'神游太虚，一念千里' },
+  { id:'heti',     name:'合体期', layers:realmLayers(), need:760, clear:9,  color:'#ff8f7a', desc:'神形合一，与道相合' },
+  { id:'banshen',  name:'半神',   layers:realmLayers(), need:940, clear:9,  color:'#ff6f8f', desc:'半步神明，只差一线' },
+  { id:'chengshen',name:'成神',   layers:realmLayers(), need:1140, clear:10, color:'#ff8bc8', desc:'功德圆满，神位可期' },
 ];
 /* ============ V1.8 神界：成神之后接着打，逐位挑战诸神 ============
    一个存档同时只能有一个神位：每胜一位便「继承」其位，覆盖前一位；
@@ -1795,7 +1795,7 @@ function openArray(){
 }
 function arrayAutoprog(){
   if(!S.array.built) return 0;
-  return (realm().need/38) * (1+S.array.level*0.6) * (1+S.realm*0.25) * cultBonus();
+  return (realm().need/56) * (1+S.array.level*0.6) * (1+S.realm*0.25) * cultBonus();
 }
 function arrayJing(){ if(!S.array.built) return 0; return 0.32*jingBonus(); }
 
