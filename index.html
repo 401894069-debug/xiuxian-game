@@ -1072,14 +1072,17 @@ function sect(){ return SECTS.find(s=>s.id===S.sect)||SECTS[0]; }
 function realm(){ return REALMS[Math.min(S.realm,REALMS.length-1)]; }
 function realmName(){ return realm().name+' · '+realm().layers[Math.min(S.layer,realm().layers.length-1)]; }
 function isMax(){ return S.realm>=REALMS.length-1 && S.layer>=realm().layers.length-1; }
-/* V1.9：每境十层后，小层突破只耗修为（练气）或少量晶元；
-   跨大境界（本境十层→下一境一层）才需要 1 张突破符。 */
+/* V1.10：突破符重新成为每层门槛——
+   小层「隔层」消耗 1 张（一层→二层、三层→四层、五层→六层、七层→八层、九层→十层需符，
+   二层→三层、四层→五层、六层→七层、八层→九层免符）；
+   跨大境界（本境十层→下一境一层）必耗 1 张突破符。 */
 function breakCost(){
   const r=S.realm, R=realm(), major=S.layer>=R.layers.length-1;
   let jing;
   if(r===0) jing = major ? 15 : 0;
   else jing = major ? (30 + r*14) : (3 + r*2 + S.layer);
-  return { item: major?1:0, jing, major };
+  const item = (major || S.layer%2===0) ? 1 : 0;
+  return { item, jing, major };
 }
 function canBreak(){
   if(isMax()) return false;
@@ -1517,8 +1520,8 @@ function updateGame(){
   $('timeLog').innerHTML=S.logs.slice(0,8).map(l=>`<div class="${l.hl?'hl':''}">· 仙历 ${l.y} 年：${l.t}</div>`).join('')||'<div>· 仙历 1 年：你于洞府中盘膝坐下，开始修行。</div>';
   const b=$('breakBtn'), c=breakCost();
   if(isMax()){ b.textContent=S.finished?'入 神 界':'已 至 顶 境'; b.disabled=!S.finished; b.classList.add('ready'); }
-  else if(canBreak()){ b.textContent=c.major?`破境 · 符 ${c.item} / 晶元 ${c.jing}`:(c.jing?`突破 · 晶元 ${c.jing}`:'突破 · 水到渠成'); b.disabled=false; b.classList.add('ready'); }
-  else { b.textContent=S.prog>=R.need?(c.major?`需符${c.item}·晶元${c.jing}`:`需晶元${c.jing}`):'修为未满'; b.disabled=true; b.classList.remove('ready'); }
+  else if(canBreak()){ b.textContent=c.major?`破境 · 符 ${c.item} / 晶元 ${c.jing}`:(c.item?`突破 · 符 ${c.item}${c.jing?` / 晶元 ${c.jing}`:''}`:(c.jing?`突破 · 晶元 ${c.jing}`:'突破 · 水到渠成')); b.disabled=false; b.classList.add('ready'); }
+  else { b.textContent=S.prog>=R.need?(c.item?`需符${c.item}${c.jing?`·晶元${c.jing}`:''}`:`需晶元${c.jing}`):'修为未满'; b.disabled=true; b.classList.remove('ready'); }
 }
 function initSparks(){
   const l=$('sparkLayer'); if(l.childElementCount) return;
@@ -1799,7 +1802,7 @@ function arrayJing(){ if(!S.array.built) return 0; return 0.32*jingBonus(); }
 /* ---------- 境界图鉴 ---------- */
 function openCodex(){
   const m=openModal('境界 · 修行谱','',`<button class="btn ghost" id="cdClose">关闭</button>`);
-  let h=`<p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 12px">共 ${REALMS.length} 重大境：${REALMS.map(r=>r.name).join('、')}。每境十层（一层→十层）；练气每层 ${REALMS[0].need} 次点击，其后每层 ${REALMS[1].need}→${REALMS[REALMS.length-1].need} 修为。小层突破只需修为/少量晶元，<b>跨大境界突破才需 1 张突破符</b>（由本境秘境每 ${realm().clear} 关发放，妖王也掉）。</p>`;
+  let h=`<p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 12px">共 ${REALMS.length} 重大境：${REALMS.map(r=>r.name).join('、')}。每境十层（一层→十层）；练气每层 ${REALMS[0].need} 次点击，其后每层 ${REALMS[1].need}→${REALMS[REALMS.length-1].need} 修为。小层突破<b>隔层需 1 张突破符</b>（一层→二层、三层→四层……），<b>跨大境界突破也需 1 张</b>（由本境秘境每 ${realm().clear} 关发放，妖王也掉，坊市可购）。</p>`;
   const st=statSnapshot(), g=breakGain();
   h+=`<div class="mini-card" style="margin-bottom:10px;border-color:var(--gold)"><b>道行 · 当前数值</b><p>
     攻击 <b class="blue-t">${st.atk}</b>　气血 <b class="blue-t">${st.hp}</b>　减伤 ${(st.def*100).toFixed(0)}%　身法 +${(st.speed*100).toFixed(0)}%<br>
@@ -1817,7 +1820,7 @@ function openCodex(){
   h+=REALMS.map((r,i)=>{ const ds=DUNGEON_STAGES[i], bs=BOSS_STAGES[i];
     return `<div class="mini-card" style="margin-bottom:8px;border-color:${i===S.realm?r.color+'88':'var(--line)'}">
     <div style="display:flex;justify-content:space-between"><b style="color:${r.color}">${r.name}${i===S.realm?' · 当前':''}</b><span class="tag">${r.layers.length} 层 · ${r.need} 修为/层</span></div>
-    <p>${r.desc}<br>小层：${r.layers.join(' / ')}　·　秘境每 ${r.clear} 关得 1 突破符<br>
+    <p>${r.desc}<br>小层：${r.layers.join(' / ')}（隔层需 1 突破符）　·　秘境每 ${r.clear} 关得 1 突破符<br>
     <b style="color:${ds.tint}">秘境「${ds.name}」</b>：${ds.desc}<br>
     <b style="color:${bs.c}">妖王「${bs.name}」</b>：${fmt(bs.hp)} 气血 · ${bs.atk} 攻 · ${bs.skill}${S.bossCleared.includes(i)?' · <span class="jade-t">已伏诛</span>':''}</p></div>`; }).join('');
   h+=`<div class="mini-card"><b>神界 · 诸神</b><p>${GOD_NAMES.join(' → ')}<br>成神后逐位挑战，胜者继承神位；一档一尊，打完最后一位以最终神位结算，转世额外 +3 天赋。</p></div>`;
@@ -1831,7 +1834,7 @@ function doBreak(){
   if(!canBreak()){
     const c=breakCost(), R=realm();
     if(S.prog<R.need) toast('修为未满',true);
-    else if(S.items<c.item) toast('突破符不足：跨大境界需 1 张突破符',true);
+    else if(S.items<c.item) toast(c.major?'突破符不足：跨大境界需 1 张突破符':'突破符不足：本次小层突破需 1 张突破符',true);
     else toast(`晶元不足：还差 ${Math.max(0,Math.ceil(c.jing-S.jing))} 晶元`,true);
     return;
   }
