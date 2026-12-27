@@ -244,6 +244,33 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
 .stage-cell.cur{border-color:var(--gold);background:#fff8e6;box-shadow:0 0 0 2px #ffd36e44}
 .stage-cell.cur small{color:#b07a1c}
 .stage-cell:disabled{opacity:.5;background:#f6f7f7;cursor:default}
+/* ============ V1.14 渡劫 ============ */
+.trib-hero{position:relative;border-radius:13px;padding:14px 16px;margin-bottom:11px;overflow:hidden;color:#f4ecff;
+  background:linear-gradient(160deg,#29324f,#4a3b66 55%,#6b3f5a);border:1.5px solid #8c7bd6;box-shadow:0 6px 18px rgba(70,54,120,.22)}
+.trib-hero:before{content:"";position:absolute;left:-20%;top:-120%;width:140%;height:280%;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%,rgba(150,196,255,.38),transparent 52%),radial-gradient(circle at 74% 58%,rgba(255,176,206,.28),transparent 55%);
+  animation:tribSwirl 14s linear infinite}
+@keyframes tribSwirl{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.trib-hero h4{position:relative;margin:0 0 5px;font-family:var(--serif);font-size:17px;letter-spacing:3px;font-weight:600}
+.trib-hero p{position:relative;margin:0;font-size:11.5px;line-height:1.85;color:#dcd5f4}
+.trib-hero p b{color:#ffe6a8}
+.trib-cost{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.trib-cost span{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 9px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24)}
+.trib-cost svg.ico{width:13px;height:13px}
+.trib-step{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;transition:.18s}
+.trib-step .no{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;border:1.5px solid var(--line);color:var(--dim);background:#f7faf9}
+.trib-step .ti{flex:1;min-width:0}
+.trib-step .ti b{display:block;font-family:var(--serif);font-size:14px;letter-spacing:1px}
+.trib-step .ti small{display:block;font-size:11px;color:var(--dim);line-height:1.6;margin-top:2px}
+.trib-step .st{flex:none;font-size:11px;padding-top:4px}
+.trib-step.cur{border-color:#8c7bd6;background:linear-gradient(180deg,#f6f2ff,#fff);box-shadow:0 0 0 3px rgba(140,123,214,.14)}
+.trib-step.cur .no{background:#6a58c8;border-color:#6a58c8;color:#fff;box-shadow:0 0 12px rgba(106,88,200,.5)}
+.trib-step.done{border-color:#8fd8aa;background:#f1faf5}
+.trib-step.done .no{background:#3f8f6b;border-color:#3f8f6b;color:#fff}
+.trib-step.wait{opacity:.58}
+.trib-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.trib-acts .btn{flex:1;min-width:132px}
+.trib-note{font-size:12px;color:#b0402f;background:#fdeeea;border:1.5px solid #f3c4bb;border-radius:10px;padding:8px 11px;margin-bottom:9px;line-height:1.7}
 .q-badge{font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700}
 .skill-card{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1.5px solid var(--line);border-radius:11px;background:#fff;margin-bottom:8px}
 .skill-card.lock{background:#f6f7f7;opacity:.72}
@@ -1184,13 +1211,23 @@ function isMax(){ return S.realm>=REALMS.length-1 && S.layer>=realm().layers.len
    小层「隔层」消耗 1 张（一层→二层、三层→四层、五层→六层、七层→八层、九层→十层需符，
    二层→三层、四层→五层、六层→七层、八层→九层免符）；
    跨大境界（本境十层→下一境一层）必耗 1 张突破符。 */
+/* V1.14：晶元不再是摆设。
+   小层突破按境递增收晶元；跨大境界（十层→下一境一层，含半神→成神）须先「渡劫」，
+   渡劫前面收一大笔晶元，三道天劫中每道还可再花晶元护体。 */
+function minorJing(r){ const R=REALMS[clamp(r,0,REALMS.length-1)]; return 6 + r*10 + clamp(S.layer,0,R.layers.length-1)*2; }
+const TRIB_COST=[100,300,800,1700,3000,5200,8000,12000,18000,26000];   /* 离开本境渡劫的基础晶元（练气→筑基 … 半神→成神） */
+const TRIB_NAMES=['风雷劫 · 炼体','地火劫 · 炼神','心魔劫 · 问心'];
+const TRIB_GUARD_RATE=0.12, TRIB_PENALTY_RATE=0.5;
+function tribCost(r){ return TRIB_COST[clamp(r===undefined?S.realm:r,0,TRIB_COST.length-1)]; }
+function tribGuardCost(){ return Math.ceil(tribCost()*TRIB_GUARD_RATE); }
+function tribPenalty(){ return Math.ceil(tribCost()*TRIB_PENALTY_RATE); }
+function tribResistChance(){ return clamp(0.55 + defRate()*0.45 + S.bossKills*0.02, 0.55, 0.92); }
+function tribNextRealm(){ return REALMS[Math.min(S.realm+1,REALMS.length-1)]; }
 function breakCost(){
   const r=S.realm, R=realm(), major=S.layer>=R.layers.length-1;
-  let jing;
-  if(r===0) jing = major ? 15 : 0;
-  else jing = major ? (30 + r*14) : (3 + r*2 + S.layer);
+  const jing = (major && r<REALMS.length-1) ? tribCost(r) : minorJing(r);
   const item = (major || S.layer%2===0) ? 1 : 0;
-  return { item, jing, major };
+  return { item, jing, major, trib: major && r<REALMS.length-1 };
 }
 function canBreak(){
   if(isMax()) return false;
@@ -1232,7 +1269,8 @@ function defRate(){ return Math.min(0.65, equipSum('def') + S.talents.hp*0.01); 
 function cultBonus(){ return 1 + equipSum('cult') + S.talents.cult*0.12 + S.god.rank*0.08; }
 function jingBonus(r){
   r=r===undefined?S.realm:r;
-  return (1 + equipSum('jing') + S.talents.jing*0.12 + S.bossKills*0.25) * (1+S.array.level*0.5) * (1+r*0.35) * (1+S.god.rank*0.2);
+  /* V1.14：聚灵阵的晶元产出不再随阵法等级线性暴涨，免得晶元溢出 */
+  return (1 + equipSum('jing') + S.talents.jing*0.12 + S.bossKills*0.25) * (1+S.array.level*0.12) * (1+r*0.35) * (1+S.god.rank*0.2);
 }
 /* 属性快照 / 下一层突破的数值提升（用于界面明确标出） */
 function statSnapshot(r,l){
@@ -1599,7 +1637,7 @@ function hudHTML(){
   return `<div class="who"><div class="av">${charSVG({sect:S.sect,gender:S.gender,realm:S.realm,god:S.god.rank})}</div>
     <div><b>${S.nick}</b><small>${sec.name} · ${S.gender==='f'?'女修':'男修'}${godTitle()?' · '+godTitle():''} · 仙历 ${S.year} 年</small></div></div>
     <div class="realm-box"><div class="realm-top"><b style="color:${R.color}">${realmName()}</b>
-      <span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?(gateBlock?' · <span class="red-t">主线未通</span>':' · <span class="jade-t">可突破</span>'):''}</span></div>
+      <span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?(gateBlock?' · <span class="red-t">主线未通</span>':(c.trib?' · <span class="gold-t">可渡劫</span>':' · <span class="jade-t">可突破</span>')):''}</span></div>
       <div class="bar"><i style="width:${clamp(S.prog/R.need*100,0,100)}%;background:linear-gradient(90deg,${R.color}66,${R.color})"></i></div>
       <div class="stat-strip" id="statStrip"></div></div>
     <div class="res">
@@ -1616,7 +1654,7 @@ function updateGame(){
   const R=realm();
   const who=$('hud').querySelector('.who small'); if(who) who.textContent=`${sect().name} · ${S.gender==='f'?'女修':'男修'}${godTitle()?' · '+godTitle():''} · 仙历 ${S.year} 年`;
   const rt=$('hud').querySelector('.realm-top');
-  if(rt) rt.innerHTML=`<b style="color:${R.color}">${realmName()}</b><span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?(chengshenGate()&&!mainlineAllCleared()?' · <span class="red-t">主线未通</span>':' · <span class="jade-t">可突破</span>'):''}</span>`;
+  if(rt) rt.innerHTML=`<b style="color:${R.color}">${realmName()}</b><span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?(chengshenGate()&&!mainlineAllCleared()?' · <span class="red-t">主线未通</span>':(breakCost().trib?' · <span class="gold-t">可渡劫</span>':' · <span class="jade-t">可突破</span>')):''}</span>`;
   const bar=$('hud').querySelector('.bar>i'); if(bar){ bar.style.width=clamp(S.prog/R.need*100,0,100)+'%'; bar.style.background=`linear-gradient(90deg,${R.color}66,${R.color})`; }
   const strip=$('statStrip');
   if(strip){ const st=statSnapshot(), g=breakGain();
@@ -1632,8 +1670,8 @@ function updateGame(){
   const b=$('breakBtn'), c=breakCost();
   if(isMax()){ b.textContent=S.finished?'入 神 界':'已 至 顶 境'; b.disabled=!S.finished; b.classList.add('ready'); }
   else if(chengshenGate()&&!mainlineAllCleared()){ b.textContent=`主线未通 ${mainlineStagesDone()}/${mainlineStagesTotal()}`; b.disabled=true; b.classList.remove('ready'); }
-  else if(canBreak()){ b.textContent=c.major?`破境 · 符 ${c.item} / 晶元 ${c.jing}`:(c.item?`突破 · 符 ${c.item}${c.jing?` / 晶元 ${c.jing}`:''}`:(c.jing?`突破 · 晶元 ${c.jing}`:'突破 · 水到渠成')); b.disabled=false; b.classList.add('ready'); }
-  else { b.textContent=S.prog>=R.need?(c.item?`需符${c.item}${c.jing?`·晶元${c.jing}`:''}`:`需晶元${c.jing}`):'修为未满'; b.disabled=true; b.classList.remove('ready'); }
+  else if(canBreak()){ b.textContent=c.major?`渡劫 · 符 ${c.item} / 晶元 ${c.jing}`:(c.item?`突破 · 符 ${c.item}${c.jing?` / 晶元 ${c.jing}`:''}`:(c.jing?`突破 · 晶元 ${c.jing}`:'突破 · 水到渠成')); b.disabled=false; b.classList.add('ready'); }
+  else { b.textContent=S.prog>=R.need?(c.major?`需渡劫·符${c.item}·晶元${c.jing}`:(c.item?`需符${c.item}${c.jing?`·晶元${c.jing}`:''}`:`需晶元${c.jing}`)):'修为未满'; b.disabled=true; b.classList.remove('ready'); }
 }
 function initSparks(){
   const l=$('sparkLayer'); if(l.childElementCount) return;
@@ -1899,7 +1937,7 @@ function openArray(){
   const m=openModal('聚灵阵 · 自动修炼','',`<button class="btn ghost" id="arClose">关闭</button>`);
   const render=()=>{
     const a=S.array, c=arrayUpgradeCost(a.level);
-    let h=`<p class="muted" style="font-size:12px;line-height:1.9;margin:0 0 12px">筑基后方可建造。建成后每秒自动积攒 1 点修为（每升一级 +0.1，最高约 2 点/秒），<b class="jade-t">不必再点击屏幕</b>，但大头仍要靠秘境、丹房与奇遇；另持续产出晶元。BOSS 每层额外 +25% 晶元效率。</p>`;
+    let h=`<p class="muted" style="font-size:12px;line-height:1.9;margin:0 0 12px">筑基后方可建造。建成后每秒自动积攒 1 点修为（每升一级 +0.1，最高约 2 点/秒），<b class="jade-t">不必再点击屏幕</b>，但大头仍要靠秘境、丹房与奇遇；另持续产出晶元，用于小层突破与渡劫。BOSS 每层额外 +25% 晶元效率。</p>`;
     if(!a.built){
       h+=`<div class="mini-card"><b>建造聚灵阵</b><p>需副本妖丹与家园材料共同筑阵：<br>
         灵草 ${ARRAY_BUILD.lingcao}（${fmt(S.mats.lingcao)}） · 玄铁 ${ARRAY_BUILD.xuantie}（${fmt(S.mats.xuantie)}）<br>
@@ -1910,7 +1948,7 @@ function openArray(){
       const auto=arrayAutoprog().toFixed(1), jr=arrayJing().toFixed(2);
       h+=`<div class="mini-card"><b>聚灵阵 Lv.${a.level} · 运转中</b>
         <p>自动修为 <b class="jade-t">+${auto}/秒</b>（每升一级 +0.1）<br>
-        晶元产出 <b class="gold-t">+${jr}/秒</b>　·　BOSS 加成 ×${(1+S.bossKills*0.25).toFixed(2)}<br>
+        晶元产出 <b class="gold-t">+${jr}/秒</b>（阵法等级增益已放缓，晶元主要花在渡劫）　·　BOSS 加成 ×${(1+S.bossKills*0.25).toFixed(2)}<br>
         阵材 ${fmt(S.mats.zhencai)} / ${c.zhencai} · 玄铁 ${fmt(S.mats.xuantie)} / ${c.xuantie} · 灵石 ${fmt(S.lingshi)} / ${c.lingshi}</p>
         <button class="btn" id="arUp" ${(S.mats.zhencai>=c.zhencai&&S.mats.xuantie>=c.xuantie&&S.lingshi>=c.lingshi)?'':'disabled'}>升级阵法 · 修为 +0.1/秒</button></div>`;
       h+=`<div class="mini-card" style="margin-top:9px"><b>当前境界：${realmName()}</b><p>${realm().desc}<br>修为 ${Math.floor(S.prog)} / ${realm().need}　·　晶元 ${fmt(S.jing)}　·　突破符 ${S.items}</p></div>`;
@@ -1940,7 +1978,7 @@ function arrayJing(){ if(!S.array.built) return 0; return 0.32*jingBonus(); }
 /* ---------- 境界图鉴 ---------- */
 function openCodex(){
   const m=openModal('境界 · 修行谱','',`<button class="btn ghost" id="cdClose">关闭</button>`);
-  let h=`<p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 12px">共 ${REALMS.length} 重大境：${REALMS.map(r=>r.name).join('、')}。每境十层（一层→十层）；练气每层 ${REALMS[0].need} 次点击，其后每层 ${REALMS[1].need}→${REALMS[REALMS.length-1].need} 修为。小层突破<b>隔层需 1 张突破符</b>（一层→二层、三层→四层……），<b>跨大境界突破也需 1 张</b>；主线秘境<b>每 ${STAGES_PER_RUNE} 关掉 1 张</b>（关卡数按本境所需符数定量，符 ${realmRunesNeeded(0)} 张即 ${mainlineStages(0)} 关），妖王也掉，坊市可购；攒够成神所需符后主线改掉装备盲盒。<br><b class="gold-t">成神条件</b>：半神十层破境前，须将练气→${REALMS[REALMS.length-2].name}共 ${mainlineNeed()} 处主线秘境（${mainlineStagesTotal()} 关）全部打通；神陨之墟在成神后开放。</p>`;
+  let h=`<p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 12px">共 ${REALMS.length} 重大境：${REALMS.map(r=>r.name).join('、')}。每境十层（一层→十层）；练气每层 ${REALMS[0].need} 次点击，其后每层 ${REALMS[1].need}→${REALMS[REALMS.length-1].need} 修为。小层突破<b>隔层需 1 张突破符</b>（一层→二层、三层→四层……），<b>跨大境界突破也需 1 张</b>；主线秘境<b>每 ${STAGES_PER_RUNE} 关掉 1 张</b>（关卡数按本境所需符数定量，符 ${realmRunesNeeded(0)} 张即 ${mainlineStages(0)} 关），妖王也掉，坊市可购；攒够成神所需符后主线改掉装备盲盒。<br><b style="color:#6a58c8">晶元 · 突破与渡劫</b>：小层突破耗晶元 <b>6 + 境序×10 + 层序×2</b>（练气一层 6，半神十层 114，成神十层 124）；<b>跨大境必渡天劫</b>——三道天劫（风雷劫·炼体 / 地火劫·炼神 / 心魔劫·问心），引劫即耗 1 符与渡劫晶元（练气→筑基 ${TRIB_COST[0]}、筑基→结丹 ${TRIB_COST[1]}……半神→成神 ${TRIB_COST[9]}），修为清零。每道天劫可花 ${Math.round(TRIB_GUARD_RATE*100)}% 渡劫晶元护体必过，或肉身硬抗（按减伤与已伏妖王算成功率，失败反噬 ${Math.round(TRIB_PENALTY_RATE*100)}% 渡劫晶元并重渡此劫）。<br><b class="gold-t">成神条件</b>：半神十层破境前，须将练气→${REALMS[REALMS.length-2].name}共 ${mainlineNeed()} 处主线秘境（${mainlineStagesTotal()} 关）全部打通；神陨之墟在成神后开放。</p>`;
   const st=statSnapshot(), g=breakGain();
   h+=`<div class="mini-card" style="margin-bottom:10px;border-color:var(--gold)"><b>道行 · 当前数值</b><p>
     攻击 <b class="blue-t">${st.atk}</b>　气血 <b class="blue-t">${st.hp}</b>　减伤 ${(st.def*100).toFixed(0)}%　身法 +${(st.speed*100).toFixed(0)}%<br>
@@ -1951,21 +1989,23 @@ function openCodex(){
   h+=`<div class="mini-card" style="margin-bottom:10px"><p><b>修为本位</b>：每一小层都涨攻伐与气血，跨大境界累计不清零。<br>
     ${R0.name}每上一层：<b>攻击 +${Math.round(layerAtkGain(S.realm)*q)}</b>　<b>气血 +${Math.round(layerHpGain(S.realm)*qh)}</b><br>
     ${S.realm<REALMS.length-1?`下一境 ${REALMS[S.realm+1].name}每上一层：<b>攻击 +${Math.round(layerAtkGain(S.realm+1)*q)}</b>　<b>气血 +${Math.round(layerHpGain(S.realm+1)*qh)}</b><br>`:''}
-    装备只作补益 · 晶元效率 ×${((1+(S.realm+1)*0.35)/(1+S.realm*0.35)).toFixed(2)}</p></div>`;
+    装备只作补益 · 晶元效率 ×${((1+(S.realm+1)*0.35)/(1+S.realm*0.35)).toFixed(2)}<br>
+    ${S.realm<REALMS.length-1?`下一境渡劫（${REALMS[S.realm].name}→${REALMS[S.realm+1].name}）：引劫耗晶元 <b class="gold-t">${tribCost(S.realm)}</b>，护体 ${tribGuardCost()} / 道，反噬 ${tribPenalty()}`:'已至顶境，无劫可渡'}</p></div>`;
   h+=`<div class="sec-title" style="margin:12px 0 8px">境界自悟道法</div>`;
   h+=`<div class="mini-card" style="margin-bottom:10px"><p>${SKILL_SLOTS.map((s,i)=>`${REALMS[s.realm].name}：<b style="color:${skillInk(i)}">${skillName(i)}</b>`).join('<br>')}</p></div>`;
   h+=`<div class="sec-title" style="margin:12px 0 8px">${REALMS.length} 境秘境 · 妖王谱</div>`;
   h+=REALMS.map((r,i)=>{ const ds=DUNGEON_STAGES[i], bs=BOSS_STAGES[i];
     return `<div class="mini-card" style="margin-bottom:8px;border-color:${i===S.realm?r.color+'88':'var(--line)'}">
     <div style="display:flex;justify-content:space-between"><b style="color:${r.color}">${r.name}${i===S.realm?' · 当前':''}</b><span class="tag">${r.layers.length} 层 · ${r.need} 修为/层</span></div>
-    <p>${r.desc}<br>小层：${r.layers.join(' / ')}（隔层需 1 突破符）　·　主线秘境 ${mainlineStages(i)} 关（${realmRunesNeeded(i)} 符 × ${STAGES_PER_RUNE} 关，每 ${STAGES_PER_RUNE} 关得 1 符，已破 ${mainlineProgress(i)}/${mainlineStages(i)}）<br>
+    <p>${r.desc}<br>小层：${r.layers.join(' / ')}（隔层需 1 突破符）　·　主线秘境 ${mainlineStages(i)} 关（${realmRunesNeeded(i)} 符 × ${STAGES_PER_RUNE} 关，每 ${STAGES_PER_RUNE} 关得 1 符，已破 ${mainlineProgress(i)}/${mainlineStages(i)}）${i<REALMS.length-1?`<br>渡劫：${r.name}→${REALMS[i+1].name} 须历三道天劫，引劫耗晶元 <b class="gold-t">${tribCost(i)}</b>`:''}<br>
     <b style="color:${ds.tint}">秘境「${ds.name}」</b>：${ds.desc}<br>
     <b style="color:${bs.c}">妖王「${bs.name}」</b>：${fmt(bs.hp)} 气血 · ${bs.atk} 攻 · ${bs.skill}${S.bossCleared.includes(i)?' · <span class="jade-t">已伏诛</span>':''}</p></div>`; }).join('');
   h+=`<div class="mini-card"><b>神界 · 诸神</b><p>${GOD_NAMES.join(' → ')}<br>成神后逐位挑战，胜者继承神位；一档一尊，打完最后一位以最终神位结算，转世额外 +3 天赋。</p></div>`;
   m.body.innerHTML=h; $('cdClose').onclick=closeModal;
 }
 
-/* ---------- 突破 / 成神 ---------- */
+/* ---------- 突破 / 渡劫 / 成神 ---------- */
+let TRIB=null;
 function doBreak(){
   if(!S) return;
   if(isMax()){ if(S.finished) openGod(); else toast('已至顶境',true); return; }
@@ -1974,12 +2014,18 @@ function doBreak(){
     if(S.prog<R.need) toast('修为未满',true);
     else if(chengshenGate()&&!mainlineAllCleared()) toast(`欲成神，须先打通全部主线副本（还差 ${mainlineStagesTotal()-mainlineStagesDone()} 关 · 已通 ${mainlineDungeonsDone()}/${mainlineNeed()} 处）`,true);
     else if(S.items<c.item) toast(c.major?'突破符不足：跨大境界需 1 张突破符':'突破符不足：本次小层突破需 1 张突破符',true);
-    else toast(`晶元不足：还差 ${Math.max(0,Math.ceil(c.jing-S.jing))} 晶元`,true);
+    else toast(`晶元不足：还差 ${Math.max(0,Math.ceil(c.jing-S.jing))} 晶元${c.trib?'（渡劫所需）':''}`,true);
     return;
   }
+  const c=breakCost();
+  if(c.trib){ openTribulation(); return; }
+  applyBreak(false);
+}
+/* 真正落定一次突破。charged=true 表示符与基础晶元已在引劫时扣过 */
+function applyBreak(charged){
   sfx('break');
   const c=breakCost(), R=realm(), before=statSnapshot(), wasFinished=S.finished;
-  S.items-=c.item; S.jing-=c.jing; S.prog=0;
+  if(!charged){ S.items-=c.item; S.jing-=c.jing; S.prog=0; }
   if(S.layer<R.layers.length-1) S.layer++;
   else { S.realm=Math.min(S.realm+1,REALMS.length-1); S.layer=0; }
   const after=statSnapshot();
@@ -1999,7 +2045,116 @@ function doBreak(){
   toast(si>=0?`突破了 · ${realmName()}<br>数值 ${gainTxt} · 自悟「${skillName(si)}」`:`突破了 · ${realmName()}<br>数值 ${gainTxt}`);
   if(justAscended) setTimeout(ascendPrompt,600);
 }
+
+/* ---------- V1.14 渡劫：跨大境界前的天劫 ----------
+   引劫即扣基础消耗（1 符 + 本境渡劫晶元）并清空修为；
+   三道天劫各自二选一：花晶元护体必过，或肉身硬抗（按减伤与战绩算成功率，失败遭反噬扣晶元并重渡此劫）。 */
+function openTribulation(){
+  if(!S) return;
+  const c=breakCost(); if(!c.trib){ applyBreak(false); return; }
+  TRIB={ step:0, how:[], hurts:0, guard:0, paid:false, over:false, gainTxt:'', note:'', lost:0,
+    to:tribNextRealm().name, base:c.jing, gd:tribGuardCost(), pen:tribPenalty() };
+  openModal(`渡劫 · ${TRIB.to}天劫`,
+    '', `<button class="btn ghost" id="trBack">暂缓渡劫</button><button class="btn gold" id="trStart">引雷渡劫</button>`, true);
+  renderTrib();
+  $('trBack').onclick=()=>{ TRIB=null; closeModal(); };
+  $('trStart').onclick=tribStart;
+}
+function tribStart(){
+  if(!TRIB||TRIB.paid||TRIB.over) return;
+  const c=breakCost();
+  if(S.items<c.item||S.jing<c.jing){ toast('突破符或晶元不足，无法引劫',true); return; }
+  if(chengshenGate()&&!mainlineAllCleared()){ toast('主线未通，尚不能引动成神天劫',true); return; }
+  S.items-=c.item; S.jing-=c.jing; S.prog=0;
+  TRIB.paid=true;
+  if($('modalX')) $('modalX').remove();
+  modalClosable=false;
+  sfx('break');
+  addLog(`引动${tribNextRealm().name}天劫，耗晶元 ${c.jing}、突破符 1 张；三道天劫在前。`,true);
+  saveGame(); renderGame(); renderTrib();
+}
+function tribGuard(){
+  if(!TRIB||!TRIB.paid||TRIB.over) return;
+  const gd=tribGuardCost();
+  if(S.jing<gd){ toast(`晶元不足：护体需 ${gd} 晶元`,true); return; }
+  S.jing-=gd; TRIB.guard++; TRIB.how[TRIB.step]='guard'; TRIB.note='';
+  sfx('talent');
+  tribPass();
+  saveGame(); renderGame();
+}
+function tribResist(){
+  if(!TRIB||!TRIB.paid||TRIB.over) return;
+  if(Math.random()<tribResistChance()){ TRIB.how[TRIB.step]='resist'; TRIB.note=''; sfx('god'); tribPass(); }
+  else {
+    const pn=tribPenalty(), lost=Math.min(pn,Math.floor(S.jing));
+    S.jing-=lost; TRIB.hurts++; TRIB.lost+=lost;
+    TRIB.note=`劫雷反噬：${TRIB_NAMES[TRIB.step]}未扛住，道基震荡，损晶元 ${lost}；此劫须重渡。`;
+    sfx('fail'); addLog(`渡劫失利，被劫雷反噬，损晶元 ${lost}。`,true);
+  }
+  saveGame(); renderGame(); renderTrib();
+}
+function tribPass(){
+  if(!TRIB) return;
+  const before=statSnapshot();
+  TRIB.done=TRIB.done||[]; TRIB.done[TRIB.step]=true; TRIB.step++;
+  if(TRIB.step>=TRIB_NAMES.length){
+    applyBreak(true);
+    const after=statSnapshot(), g=[];
+    if(after.atk>before.atk) g.push('攻击 +'+(after.atk-before.atk));
+    if(after.hp>before.hp) g.push('气血 +'+(after.hp-before.hp));
+    if(after.jing>before.jing+0.005) g.push('晶元效率 ×'+(after.jing/before.jing).toFixed(2));
+    TRIB.gainTxt=g.join(' · ')||'道基稳固';
+    TRIB.over=true;
+  }
+  renderTrib();
+}
+function tribFinish(){ TRIB=null; closeModal(); }
+function renderTrib(){
+  const body=$('modalBody'), foot=$('modalFoot'); if(!body||!foot||!TRIB) return;
+  const c=breakCost(), pc=Math.round(tribResistChance()*100);
+  const gd=TRIB.gd, pn=TRIB.pen, to=TRIB.to;
+  if(TRIB.over){
+    const how=TRIB.how.map(w=>w==='guard'?'晶元护体':'肉身硬抗').join(' · ');
+    body.innerHTML=`<div class="trib-hero" style="background:linear-gradient(160deg,#e9f6ee,#fdf6e8);border-color:#8fd8aa;color:var(--ink)">
+        <h4 style="color:#2f7a5a">劫 云 散 尽</h4>
+        <p style="color:var(--ink2)">${to}天劫已渡，道基重铸。<br>三道天劫：${how}${TRIB.hurts?`　·　受创 ${TRIB.hurts} 次，额外损晶元 ${TRIB.lost||0}`:''}</p></div>
+      <div class="mini-card" style="border-color:var(--gold)"><b>${realmName()}</b><p>${TRIB.gainTxt}</p>
+        <div class="progress-line"><span>当前晶元</span><b class="gold-t">${fmt(S.jing)}</b></div></div>`;
+    foot.innerHTML=`<button class="btn gold" id="trDone">收 功</button>`;
+    $('trDone').onclick=tribFinish;
+    return;
+  }
+  let h=`<div class="trib-hero"><h4>${realmName()} → ${to}</h4>
+    <p>跨大境界须历三道天劫。引劫即耗<b>突破符 1 张</b>与<b>晶元 ${TRIB.base}</b>、修为清零，劫云一成便不可退避。<br>
+      每道天劫可花晶元护体（必过），或肉身硬抗（成功率 ${pc}%，失败遭反噬损晶元 ${pn} 并重渡此劫）。</p>
+    <div class="trib-cost"><span>${icon('tally')} 突破符 ${c.item}</span><span>${icon('crystal')} 引劫 ${TRIB.base}</span>
+      <span>护体 ${gd} / 道</span><span>反噬 ${pn}</span></div></div>`;
+  if(TRIB.note) h+=`<div class="trib-note">${TRIB.note}</div>`;
+  TRIB_NAMES.forEach((nm,i)=>{
+    const done=i<TRIB.step, cur=i===TRIB.step, passed=done?(TRIB.how[i]==='guard'?'晶元护体':'肉身硬抗'):'';
+    h+=`<div class="trib-step ${done?'done':(cur?'cur':'wait')}">
+      <div class="no">${done?'✓':(i+1)}</div>
+      <div class="ti"><b>${nm}</b>
+        <small>${done?`已渡 · ${passed}`:(cur?(TRIB.paid?`劫云压顶 · 成功率 ${pc}%`:'待引劫'):'劫云未至')}</small>
+        ${cur&&TRIB.paid?`<div class="trib-acts">
+          <button class="btn gold sm" id="trGuard">晶元护体 · −${gd}</button>
+          <button class="btn sm" id="trResist">肉身硬抗 · ${pc}%</button></div>`:''}
+      </div>
+      <span class="st">${done?'<span class="jade-t">已渡</span>':(cur?'<span class="gold-t">当下</span>':'<span class="muted">未至</span>')}</span>
+    </div>`;
+  });
+  h+=`<p class="muted" style="font-size:11px;line-height:1.7;margin:6px 0 0">当前晶元 <b class="gold-t">${fmt(S.jing)}</b>　·　减伤 ${(defRate()*100).toFixed(0)}%　·　已伏妖王 ${S.bossKills} 位</p>`;
+  body.innerHTML=h;
+  if(TRIB.paid){
+    foot.innerHTML=`<span style="font-size:11.5px;color:var(--dim);align-self:center">天劫已引，不可退避，三道皆过方可破境</span>`;
+    if($('trGuard')) $('trGuard').onclick=tribGuard;
+    if($('trResist')) $('trResist').onclick=tribResist;
+  } else foot.innerHTML=`<button class="btn ghost" id="trBack">暂缓渡劫</button><button class="btn gold" id="trStart">引雷渡劫 · 符 ${c.item} / 晶元 ${c.jing}</button>`;
+  if($('trBack')) $('trBack').onclick=()=>{ TRIB=null; closeModal(); };
+  if($('trStart')) $('trStart').onclick=tribStart;
+}
 function ascendPrompt(){
+  TRIB=null;
   const m=openModal('成了神，往哪走','',`<button class="btn ghost" id="asLater">稍后再定</button>`,true);
   m.body.innerHTML=`<div class="event-text">到顶了。往后有两条路。
 一是进神界，逐位挑战诸神，继承神位后接着修；打完最后一位神才算真正通关。
