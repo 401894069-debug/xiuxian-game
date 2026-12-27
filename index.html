@@ -139,6 +139,12 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
 .audio-btn svg{width:17px;height:17px}
 .audio-btn.off{color:var(--dim);border-color:var(--line);background:rgba(244,248,244,.9)}
 .audio-btn.off svg{opacity:.6}
+.music-btn{width:32px;height:32px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;
+  border:1.5px solid var(--line2);border-radius:9px;background:rgba(255,253,247,.92);color:var(--gold);
+  cursor:pointer;transition:.16s;box-shadow:0 2px 8px rgba(80,130,150,.16)}
+.music-btn:hover{transform:translateY(-2px);background:#fff8e6;border-color:var(--gold)}
+.music-btn svg{width:17px;height:17px}
+.music-btn.off{color:var(--dim);border-color:var(--line)}
 .stat-strip{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:10px;color:var(--ink2);letter-spacing:.5px}
 .stat-strip span{white-space:nowrap}
 .stat-strip b{font-family:var(--serif);color:var(--blue-d);font-size:11px}
@@ -364,7 +370,7 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
   </div>
 
   <div class="screen on" id="title">
-    <div class="creator"><div class="name">创作者 · wbyyy</div><button class="tip-btn" id="tipBtnTitle"><svg class="ico" viewBox="0 0 24 24"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4" fill="#eaf5f8" stroke="#9bc3d4"/><path d="M12 19.6C7.4 16.4 4.4 13.6 4.4 10.2A3.6 3.6 0 0 1 12 8a3.6 3.6 0 0 1 7.6 2.2c0 3.4-3 6.2-7.6 9.4z" fill="#df8274" stroke="#a88a70" stroke-width=".8"/><path d="M7.4 9.4a2.4 2.4 0 0 1 2.4-1.6" stroke="#fff" stroke-width="1.1" opacity=".8"/></svg>打赏创作者</button><button class="audio-btn" aria-label="音效开关"></button></div>
+    <div class="creator"><div class="name">创作者 · wbyyy</div><button class="tip-btn" id="tipBtnTitle"><svg class="ico" viewBox="0 0 24 24"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4" fill="#eaf5f8" stroke="#9bc3d4"/><path d="M12 19.6C7.4 16.4 4.4 13.6 4.4 10.2A3.6 3.6 0 0 1 12 8a3.6 3.6 0 0 1 7.6 2.2c0 3.4-3 6.2-7.6 9.4z" fill="#df8274" stroke="#a88a70" stroke-width=".8"/><path d="M7.4 9.4a2.4 2.4 0 0 1 2.4-1.6" stroke="#fff" stroke-width="1.1" opacity=".8"/></svg>打赏创作者</button><button class="music-btn" aria-label="切换曲目"></button><button class="audio-btn" aria-label="音效开关"></button></div>
     <div class="title-wrap">
       <div class="title-deco">山里没有日历，只有年岁</div>
       <div class="title-main">仙途小记</div>
@@ -375,7 +381,7 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
   </div>
 
   <div class="screen" id="create">
-    <div class="create-head"><button class="btn ghost sm" id="createBack">← 返回</button><h2>挑个出身</h2><span class="sp" style="flex:1"></span><button class="audio-btn" aria-label="音效开关"></button></div>
+    <div class="create-head"><button class="btn ghost sm" id="createBack">← 返回</button><h2>挑个出身</h2><span class="sp" style="flex:1"></span><button class="music-btn" aria-label="切换曲目"></button><button class="audio-btn" aria-label="音效开关"></button></div>
     <div class="create-body">
       <div class="create-left scroll">
         <div><div class="sec-title">门派</div><div class="sect-grid" id="sectGrid"></div></div>
@@ -411,7 +417,7 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
 
   <div class="screen scene-screen" id="home">
     <div class="scene-top"><button class="btn ghost sm" id="homeBack">← 回洞府</button><h3>家 园</h3><span class="sp"></span>
-      <span class="tag" id="homeRes"></span><button class="audio-btn" aria-label="音效开关"></button></div>
+      <span class="tag" id="homeRes"></span><button class="music-btn" aria-label="切换曲目"></button><button class="audio-btn" aria-label="音效开关"></button></div>
     <div class="scene-stage" id="homeStage"><img class="scene-bg" id="homeBg" src="" alt="">
       <div class="scene-veil"></div>
       <div id="homePlots"></div>
@@ -421,7 +427,7 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
 
   <div class="screen scene-screen" id="shop">
     <div class="scene-top"><button class="btn ghost sm" id="shopBack">← 回洞府</button><h3>坊 市</h3><span class="sp"></span>
-      <span class="tag" id="shopRes"></span><button class="audio-btn" aria-label="音效开关"></button></div>
+      <span class="tag" id="shopRes"></span><button class="music-btn" aria-label="切换曲目"></button><button class="audio-btn" aria-label="音效开关"></button></div>
     <div class="scene-stage"><img class="scene-bg" id="shopBg" src="" alt="">
       <div class="scene-veil"></div>
       <div class="shop-shelf" id="shopShelf"></div>
@@ -431,7 +437,7 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
 
   <div class="screen" id="dungeon">
     <div class="dg-top"><button class="btn ghost sm" id="dgExit">← 退出</button><b id="dgTitle">秘境 · 第 1 关</b><span class="sp"></span>
-      <span class="tag" id="dgHp">气血 100</span><span class="tag" id="dgWave">妖物 0</span><button class="audio-btn" aria-label="音效开关"></button></div>
+      <span class="tag" id="dgHp">气血 100</span><span class="tag" id="dgWave">妖物 0</span><button class="music-btn" aria-label="切换曲目"></button><button class="audio-btn" aria-label="音效开关"></button></div>
     <div class="dg-arena" id="dgArena">
       <img class="dg-scene" id="dgBg" src="" alt="">
       <canvas id="arenaCanvas"></canvas>
@@ -485,24 +491,43 @@ const TIP_QR_IMG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFB
 
 
 /* ===== 00c_audio.js ===== */
-/* ============ 仙乐 · 程序化合成的背景音乐与音效 ============
- * 全部用 Web Audio 实时合成，不加载任何外部音频文件，单文件即可播放。 */
+/* ============ 仙乐 V1.8 · 程序化合成的多主题配乐与音效 ============
+ * 四套随场景切换的曲子：洞府清音 / 秘境行云 / 妖王战鼓 / 神界天音。
+ * 每曲有主旋律、低音、和声铺底、铃磬与鼓点，并带乐句变奏与装饰音；
+ * 全部 Web Audio 实时合成，不加载任何外部音频文件。 */
 'use strict';
 
-/* 宫商角徵羽五声音阶（F 宫），0 为留白 */
-const XIAN_MELODY = [
-  349.23, 440.00, 523.25, 440.00,  392.00, 440.00, 349.23, 0,
-  523.25, 587.33, 698.46, 587.33,  523.25, 440.00, 392.00, 0,
-  349.23, 392.00, 440.00, 523.25,  587.33, 523.25, 440.00, 0,
-  392.00, 440.00, 349.23, 293.66,  349.23, 0,      0,      0,
+/* 宫商角徵羽五声音阶；deg 0-4 为本Oct，5-9 高八度，-1 以下低八度 */
+const PENTA = [0, 2, 4, 7, 9];
+function degHz(root, deg){
+  const oct = Math.floor(deg / 5), d = ((deg % 5) + 5) % 5;
+  return root * Math.pow(2, oct + PENTA[d] / 12);
+}
+/* 主题：root 主音 / step 每步毫秒 / mel 32 步旋律 / bass 低音走向 / pad 和声 / drum 鼓点 / lead 音色 */
+const MUSIC_THEMES = [
+  { key:'main', name:'洞府 · 清音', root:349.23, step:430, ornament:0.16, lead:'pluck', padVol:0.10, drum:[], bell:16,
+    mel:[0,2,4,2, 1,2,0,-1,  4,5,7,5, 4,2,1,-1,  0,1,2,4, 5,4,2,-1,  1,2,0,-2, 0,-1,-1,-1],
+    bass:[-5,-7,-5,-3], pad:[0,2,4] },
+  { key:'dungeon', name:'秘境 · 行云', root:392.00, step:365, ornament:0.22, lead:'flute', padVol:0.07, drum:[0,4], bell:0,
+    mel:[0,2,4,5, 4,2,1,2,  5,7,9,7, 5,4,2,-1,  2,4,5,7, 9,7,5,4,  2,1,0,2, 4,-1,2,-1],
+    bass:[-5,-3,-7,-5], pad:[0,3,5] },
+  { key:'boss', name:'妖王 · 战鼓', root:293.66, step:310, ornament:0.10, lead:'reed', padVol:0.13, drum:[0,2,4,6], bell:0,
+    mel:[0,0,3,2, 0,-1,2,-1,  5,5,4,3, 2,0,-1,-1,  0,2,4,5, 7,5,4,2,  3,2,0,-1, 0,-1,0,-1],
+    bass:[-5,-5,-6,-3], pad:[0,2,3] },
+  { key:'god', name:'神界 · 天音', root:523.25, step:475, ornament:0.28, lead:'bell', padVol:0.16, drum:[], bell:8,
+    mel:[7,5,4,5, 7,9,7,5,  4,5,7,4, 2,4,2,-1,  5,7,9,7, 5,4,2,4,  2,1,0,2, 4,-1,-1,-1],
+    bass:[-5,-2,-7,-3], pad:[0,2,5] },
 ];
-const XIAN_BASS = [174.61, 130.81, 174.61, 146.83];
+/* 兼容旧引用：主界面曲的旋律与低音 */
+const XIAN_MELODY = MUSIC_THEMES[0].mel;
+const XIAN_BASS = MUSIC_THEMES[0].bass;
 
 const AUDIO_IC_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4 3.4V6.6L7 10H4z"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>';
 const AUDIO_IC_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4 3.4V6.6L7 10H4z"/><path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5"/></svg>';
+const MUSIC_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>';
 
-const AU = { ctx:null, master:null, bgm:null, sfx:null, delay:null, wet:null,
-  muted:false, started:false, timer:null, step:0 };
+const AU = { ctx:null, master:null, bgm:null, sfx:null, delay:null, wet:null, noise:null,
+  muted:false, started:false, timer:null, step:0, theme:0 };
 
 function audioCtx(){
   if (AU.ctx) return AU.ctx;
@@ -511,68 +536,152 @@ function audioCtx(){
   try {
     const c = new AC();
     AU.master = c.createGain(); AU.master.gain.value = AU.muted ? 0 : 0.9; AU.master.connect(c.destination);
-    AU.bgm = c.createGain(); AU.bgm.gain.value = 0.085; AU.bgm.connect(AU.master);
-    AU.sfx = c.createGain(); AU.sfx.gain.value = 0.30; AU.sfx.connect(AU.master);
-    /* 轻回声，营造山谷空间感 */
-    AU.delay = c.createDelay(1); AU.delay.delayTime.value = 0.27;
-    const fb = c.createGain(); fb.gain.value = 0.26;
-    AU.wet = c.createGain(); AU.wet.gain.value = 0.30;
+    AU.bgm = c.createGain(); AU.bgm.gain.value = 0.10; AU.bgm.connect(AU.master);
+    AU.sfx = c.createGain(); AU.sfx.gain.value = 0.32; AU.sfx.connect(AU.master);
+    /* 双段回声：山谷空间感，尾音不至于糊成一片 */
+    AU.delay = c.createDelay(1); AU.delay.delayTime.value = 0.28;
+    const fb = c.createGain(); fb.gain.value = 0.24;
+    AU.wet = c.createGain(); AU.wet.gain.value = 0.26;
     AU.delay.connect(fb); fb.connect(AU.delay); AU.delay.connect(AU.wet); AU.wet.connect(AU.master);
+    /* 噪声源：鼓与磬的敲击质感 */
+    const len = Math.floor(c.sampleRate * 0.6);
+    const buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.055));
+    AU.noise = buf;
     AU.ctx = c;
   } catch(e) { return null; }
   return AU.ctx;
 }
 
-/* 单音：古筝式快起慢落 + 可选回声 */
+/* 单音：多种音色（古筝拨弦 / 笛 / 簧 / 钟磬），可选回声 */
 function xianTone(freq, dur, o){
   const c = audioCtx(); if (!c || AU.muted || !freq) return;
   o = o || {};
   try {
-    const t = c.currentTime + (o.at || 0);
-    const osc = c.createOscillator();
-    osc.type = o.type || 'sine';
-    osc.frequency.setValueAtTime(freq, t);
-    if (o.glide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, o.glide), t + dur);
-    const g = c.createGain();
+    const t = c.currentTime + (o.at || 0), out = o.bgm ? AU.bgm : AU.sfx;
     const peak = o.vol === undefined ? 0.4 : o.vol;
+    const g = c.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(peak, t + (o.atk || 0.012));
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(g); g.connect(o.bgm ? AU.bgm : AU.sfx);
+    g.connect(out);
     if (o.echo) { const s = c.createGain(); s.gain.value = o.echo; g.connect(s); s.connect(AU.delay); }
+    const voice = o.voice || 'pluck';
+    const osc = c.createOscillator();
+    if (voice === 'flute') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq * 0.995, t);
+      osc.frequency.linearRampToValueAtTime(freq, t + 0.06);
+      const vib = c.createOscillator(), vg = c.createGain();
+      vib.frequency.value = 5.2; vg.gain.value = freq * 0.004;
+      vib.connect(vg); vg.connect(osc.frequency); vib.start(t); vib.stop(t + dur + 0.05);
+    } else if (voice === 'reed') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, t);
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = freq * 3.2;
+      osc.connect(lp); lp.connect(g);
+    } else if (voice === 'bell') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t);
+      const h = c.createOscillator(), hg = c.createGain();
+      h.type = 'sine'; h.frequency.setValueAtTime(freq * 2.76, t); hg.gain.value = 0.16;
+      h.connect(hg); hg.connect(g); h.start(t); h.stop(t + dur + 0.06);
+    } else osc.type = 'triangle';
+    if (voice !== 'reed') osc.connect(g);
+    if (o.glide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, o.glide), t + dur);
     osc.start(t); osc.stop(t + dur + 0.06);
+    /* 拨弦起音的一点点泛音 */
+    if (voice === 'pluck') {
+      const p = c.createOscillator(), pg = c.createGain();
+      p.type = 'sine'; p.frequency.setValueAtTime(freq * 2, t);
+      pg.gain.setValueAtTime(peak * 0.22, t); pg.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.42);
+      p.connect(pg); pg.connect(out); p.start(t); p.stop(t + dur * 0.5);
+    }
+  } catch(e) {}
+}
+/* 鼓点 / 木鱼：噪声 + 低频落音 */
+function xianDrum(at, vol, low){
+  const c = audioCtx(); if (!c || AU.muted) return;
+  try {
+    const t = c.currentTime + (at || 0);
+    const src = c.createBufferSource(); src.buffer = AU.noise;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = low ? 180 : 520; bp.Q.value = 0.9;
+    const g = c.createGain(); g.gain.setValueAtTime((vol || 0.2), t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (low ? 0.34 : 0.16));
+    src.connect(bp); bp.connect(g); g.connect(AU.bgm);
+    src.start(t); src.stop(t + 0.5);
+    if (low) xianTone(82, 0.22, {vol:vol * 0.7, voice:'pluck', type:'sine', bgm:true, at:at});
   } catch(e) {}
 }
 
-/* 音效：玉磬、木鱼、突破、胜负、转场 */
+/* ---------- 音效：十余种事件各有音色 ---------- */
+function chime(seq, o){
+  seq.forEach((f, i) => xianTone(f, (o && o.dur) || 0.42, Object.assign({at:i * ((o && o.gap) || 0.085)}, o || {})));
+}
 function sfx(kind){
   if (AU.muted) return;
   try {
     switch(kind){
       case 'cult':
-        xianTone(620, 0.09, {vol:0.14, type:'triangle'}); break;
+        xianTone(620 + Math.random() * 90, 0.10, {vol:0.13, voice:'bell'});
+        xianTone(1240, 0.06, {vol:0.05, at:0.02, voice:'pluck'}); break;
       case 'break':
-        [523.25, 659.25, 783.99, 1046.5].forEach((f,i)=>xianTone(f, 0.42, {vol:0.30, at:i*0.085, echo:0.3})); break;
+        chime([523.25, 659.25, 783.99, 1046.5, 1318.5], {gap:0.075, dur:0.55, vol:0.26, voice:'bell', echo:0.3});
+        xianTone(174.61, 1.1, {vol:0.16, voice:'flute', bgm:false, echo:0.2}); break;
       case 'win':
-        [440, 523.25, 659.25, 880].forEach((f,i)=>xianTone(f, 0.5, {vol:0.28, at:i*0.1, echo:0.32})); break;
+        chime([440, 523.25, 659.25, 880], {gap:0.10, dur:0.6, vol:0.26, voice:'bell', echo:0.34});
+        chime([349.23, 440], {gap:0.14, dur:0.9, vol:0.12, voice:'flute', at:0.34}); break;
+      case 'god':
+      case 'inherit':
+        chime([523.25, 698.46, 880, 1046.5, 1396.9, 1760], {gap:0.095, dur:0.9, vol:0.24, voice:'bell', echo:0.42});
+        xianTone(261.63, 1.6, {vol:0.18, voice:'flute', at:0.1, echo:0.3}); break;
       case 'fail':
-        [392, 330, 262].forEach((f,i)=>xianTone(f, 0.42, {vol:0.24, type:'triangle', at:i*0.12})); break;
+        chime([392, 330, 262, 196], {gap:0.13, dur:0.5, vol:0.22, voice:'reed'}); break;
       case 'transition':
-        xianTone(392, 0.5, {vol:0.16, type:'sine', glide:698.46, echo:0.3}); break;
+        xianTone(392, 0.5, {vol:0.15, voice:'flute', glide:698.46, echo:0.3});
+        xianTone(1046.5, 0.35, {vol:0.08, voice:'bell', at:0.12, echo:0.25}); break;
+      case 'buy':
+        chime([880, 1174.66], {gap:0.08, dur:0.28, vol:0.20, voice:'bell'}); break;
+      case 'equip':
+        xianTone(1046.5, 0.22, {vol:0.20, voice:'bell', echo:0.25});
+        xianTone(1567.98, 0.18, {vol:0.12, at:0.07, voice:'pluck'}); break;
+      case 'build':
+        xianDrum(0, 0.24, true); chime([392, 523.25], {gap:0.10, dur:0.34, vol:0.16, voice:'bell'}); break;
+      case 'event':
+        chime([698.46, 880, 1046.5], {gap:0.13, dur:0.5, vol:0.18, voice:'flute', echo:0.3}); break;
+      case 'talent':
+        chime([659.25, 987.77, 1318.5], {gap:0.07, dur:0.48, vol:0.20, voice:'bell', echo:0.28}); break;
       case 'click':
       default:
-        xianTone(880, 0.13, {vol:0.30, echo:0.22});
-        xianTone(1320, 0.09, {vol:0.12, at:0.012});
+        xianTone(880, 0.13, {vol:0.26, voice:'bell', echo:0.20});
+        xianTone(1320, 0.08, {vol:0.10, at:0.012, voice:'pluck'});
     }
   } catch(e) {}
 }
 
+/* ---------- 配乐：主题 / 乐句变奏 / 低音 / 和声 / 鼓点 ---------- */
 function bgmStep(){
   if (!AU.ctx || AU.muted || document.hidden) return;
-  const i = AU.step % XIAN_MELODY.length, f = XIAN_MELODY[i];
-  if (f) xianTone(f, 0.66, {vol:0.42, type:'triangle', bgm:true, echo:0.28, atk:0.02});
-  if (i % 8 === 0) xianTone(XIAN_BASS[(AU.step / 8 | 0) % XIAN_BASS.length], 3.0,
-    {vol:0.18, type:'sine', bgm:true, atk:0.4});
+  const T = MUSIC_THEMES[AU.theme], i = AU.step % T.mel.length, phrase = Math.floor(AU.step / T.mel.length);
+  const sec = T.step / 1000;
+  /* 主旋律：每 4 个乐句换一次加花，偶尔移高度假，避免死循环感 */
+  const shift = (phrase % 4 === 2 && Math.floor(i / 8) % 2 === 1) ? 2 : 0;
+  const d = T.mel[i];
+  if (d >= -2){
+    const f = degHz(T.root, d + shift);
+    xianTone(f, sec * 1.7, {vol:T.lead === 'bell' ? 0.30 : 0.36, voice:T.lead, bgm:true, echo:0.26, atk:0.018});
+    if (T.ornament && Math.random() < T.ornament)
+      xianTone(degHz(T.root, d + shift + 2), sec * 0.7, {vol:0.13, voice:'bell', bgm:true, at:sec * 0.42, echo:0.2});
+  }
+  /* 低音：每 8 步换一个和弦根 */
+  if (i % 8 === 0){
+    const b = T.bass[(Math.floor(AU.step / 8)) % T.bass.length];
+    xianTone(degHz(T.root, b), sec * 7.2, {vol:0.20, voice:'flute', bgm:true, atk:0.35, echo:0.15});
+    /* 和声铺底：三音叠置，慢起慢落 */
+    T.pad.forEach((p, k) => xianTone(degHz(T.root, b + p), sec * 7.4,
+      {vol:T.padVol, voice:'flute', bgm:true, atk:0.55, at:k * 0.05, echo:0.12}));
+  }
+  /* 鼓点与铃磬 */
+  if (T.drum.includes(i % 8)) xianDrum(0, (i % 4 === 0) ? 0.20 : 0.11, i % 8 === 0);
+  if (T.bell && AU.step % T.bell === 0)
+    xianTone(degHz(T.root, 9 + (phrase % 3)), sec * 3, {vol:0.09, voice:'bell', bgm:true, echo:0.4});
   AU.step++;
 }
 function startBgm(){
@@ -581,8 +690,18 @@ function startBgm(){
   try { if (c.state === 'suspended') c.resume(); } catch(e) {}
   AU.started = true;
   bgmStep();
-  AU.timer = setInterval(bgmStep, 440);
+  AU.timer = setInterval(bgmStep, MUSIC_THEMES[AU.theme].step);
 }
+/* 场景切曲：重置乐句并按新曲速重启节拍 */
+function setBgmTheme(key){
+  const i = MUSIC_THEMES.findIndex(t => t.key === key);
+  if (i < 0 || i === AU.theme) return;
+  AU.theme = i; AU.step = 0;
+  if (AU.timer) { clearInterval(AU.timer); AU.timer = null; }
+  if (AU.started && !AU.muted) { bgmStep(); AU.timer = setInterval(bgmStep, MUSIC_THEMES[i].step); }
+  renderAudioBtns();
+}
+function cycleTheme(){ setBgmTheme(MUSIC_THEMES[(AU.theme + 1) % MUSIC_THEMES.length].key); sfx('click'); }
 
 function renderAudioBtns(){
   document.querySelectorAll('.audio-btn').forEach(b=>{
@@ -590,6 +709,12 @@ function renderAudioBtns(){
     b.classList.toggle('off', AU.muted);
     b.title = AU.muted ? '开启仙乐' : '关闭仙乐';
     b.setAttribute('aria-label', b.title);
+  });
+  document.querySelectorAll('.music-btn').forEach(b=>{
+    b.innerHTML = MUSIC_IC;
+    b.title = '仙乐 · ' + MUSIC_THEMES[AU.theme].name + '（点按换曲）';
+    b.setAttribute('aria-label', b.title);
+    b.classList.toggle('off', AU.muted);
   });
 }
 function setMuted(v){
@@ -608,6 +733,7 @@ function initAudio(){
       const t = e.target;
       if (!t || !t.closest) return;
       if (t.closest('.audio-btn')) { toggleAudio(); return; }
+      if (t.closest('.music-btn')) { cycleTheme(); return; }
       if (!AU.started) startBgm();
       if (t.closest('button,.btn,.menu-btn,.big-btn,.rail-btn,.break-btn,.tip-btn')) sfx('click');
       else if (t.closest('#cultZone')) sfx('cult');
@@ -654,17 +780,40 @@ const REALMS = [
   { id:'banshen',  name:'半神',   layers:['前期','中期','后期'], need:340, clear:8, color:'#ff6f8f', desc:'半步神明，只差一线' },
   { id:'chengshen',name:'成神',   layers:['凝神'], need:360, clear:9, color:'#ff8bc8', desc:'功德圆满，神位可期' },
 ];
-const GOD_RANKS = ['神官','神将','神君','神王','神帝','至高神'];
+/* ============ V1.8 神界：成神之后接着打，逐位挑战诸神 ============
+   一个存档同时只能有一个神位：每胜一位便「继承」其位，覆盖前一位；
+   打到最后一位便以最终神位结算，转生时据此给额外天赋点。 */
+const GOD_NAMES = ['修罗神','雷狱神','焚天神','青帝','昊天神','至高神'];
+const GOD_STAGES = [
+  { name:'修罗神 · 罗睺', title:'修罗神', hp:180000,  atk:1100,  spd:60, skill:'血海修罗斩', c:'#ff5f6f',  desc:'血海翻涌，修罗持刃而立' },
+  { name:'雷狱神 · 九霄', title:'雷狱神', hp:260000,  atk:1550, spd:63, skill:'九霄雷狱',   c:'#a6b6ff', desc:'雷池万丈，一念成狱' },
+  { name:'焚天神 · 祝融', title:'焚天神', hp:380000,  atk:2100, spd:66, skill:'焚天烈焰',   c:'#ff9a5e', desc:'天火不熄，焚尽八荒' },
+  { name:'青帝 · 太昊',   title:'青帝',   hp:550000,  atk:2850, spd:69, skill:'青木长生',   c:'#8fe0a8', desc:'万木朝宗，生机即杀机' },
+  { name:'昊天神 · 玄穹', title:'昊天神', hp:780000,  atk:3850, spd:72, skill:'昊天镜光',   c:'#ffe08a', desc:'昊天罔极，镜光照见因果' },
+  { name:'至高神 · 道祖', title:'至高神', hp:1100000, atk:5200, spd:76, skill:'大道无极',   c:'#ff8bc8', desc:'诸神之巅，大道尽头' },
+];
+function godDef(i){
+  const s=GOD_STAGES[clamp(i|0,0,GOD_STAGES.length-1)];
+  return { name:s.name, title:s.title, desc:s.desc, hp:s.hp, atk:s.atk, spd:s.spd, skill:s.skill, c:s.c,
+    lv:clamp(i|0,0,GOD_STAGES.length-1)+1, stage:clamp(i|0,0,GOD_STAGES.length-1) };
+}
+function godStageOpen(){
+  if(!S||!S.finished) return -1;
+  return S.god.stage<GOD_STAGES.length?S.god.stage:-1;
+}
+function godTitle(){ return S.god.rank>0?GOD_NAMES[clamp(S.god.rank-1,0,GOD_NAMES.length-1)]:''; }
+function godBonusPts(){ return Math.min(3,Math.ceil(S.god.rank/2)); }
 
 /* 装备品质 */
+/* V1.8：装备不再主导数值，修为突破才是根本。品质倍率整体下调（红品 5.0→2.7） */
 const QUALITIES = [
   { id:'white', name:'白品', c:'#d9e2ef', mul:1.0 },
-  { id:'green', name:'绿品', c:'#74d69a', mul:1.35 },
-  { id:'blue',  name:'蓝品', c:'#6aa9ff', mul:1.8 },
-  { id:'purple',name:'紫品', c:'#bb8cff', mul:2.5 },
-  { id:'gold',  name:'金品', c:'#ffd36e', mul:3.5 },
-  { id:'red',   name:'红品', c:'#ff6f6f', mul:5.0 },
-  { id:'pink',  name:'粉品', c:'#ff8bc8', mul:7.5 },
+  { id:'green', name:'绿品', c:'#74d69a', mul:1.20 },
+  { id:'blue',  name:'蓝品', c:'#6aa9ff', mul:1.45 },
+  { id:'purple',name:'紫品', c:'#bb8cff', mul:1.80 },
+  { id:'gold',  name:'金品', c:'#ffd36e', mul:2.20 },
+  { id:'red',   name:'红品', c:'#ff6f6f', mul:2.70 },
+  { id:'pink',  name:'粉品', c:'#ff8bc8', mul:3.30 },
 ];
 const SLOTS = [
   { id:'weapon', name:'法器', icon:'sword', stat:'atk',   unit:'攻击' },
@@ -690,15 +839,15 @@ function equipSum(stat){
 /* 装备按境界分十阶：每阶名称、图标纹饰、数值系数、副属性条数都不同 */
 const EQUIP_TIERS = [
   { name:'凡铁', c:'#9fb1c0', trim:'#d9e2ef', mul:1.00,  subs:0, mark:0 },
-  { name:'灵纹', c:'#63c79a', trim:'#a8ebc9', mul:1.55,  subs:1, mark:1 },
-  { name:'玄霜', c:'#6aa9ff', trim:'#b9d6ff', mul:2.35,  subs:1, mark:2 },
-  { name:'紫霄', c:'#bb8cff', trim:'#ddc4ff', mul:3.50,  subs:2, mark:3 },
-  { name:'金曜', c:'#ffd36e', trim:'#fff0bb', mul:5.10,  subs:2, mark:4 },
-  { name:'赤阳', c:'#ff7a6f', trim:'#ffc0b4', mul:7.30,  subs:3, mark:5 },
-  { name:'鸿蒙', c:'#ff8bc8', trim:'#ffd0e8', mul:10.40, subs:3, mark:6 },
-  { name:'太虚', c:'#8fe8e0', trim:'#d6fffb', mul:14.80, subs:3, mark:7 },
-  { name:'混元', c:'#c9a8ff', trim:'#efe0ff', mul:21.00, subs:4, mark:8 },
-  { name:'道祖', c:'#ffe08a', trim:'#fff7d4', mul:29.50, subs:4, mark:9 },
+  { name:'灵纹', c:'#63c79a', trim:'#a8ebc9', mul:1.50,  subs:1, mark:1 },
+  { name:'玄霜', c:'#6aa9ff', trim:'#b9d6ff', mul:2.20,  subs:1, mark:2 },
+  { name:'紫霄', c:'#bb8cff', trim:'#ddc4ff', mul:3.20,  subs:2, mark:3 },
+  { name:'金曜', c:'#ffd36e', trim:'#fff0bb', mul:4.60,  subs:2, mark:4 },
+  { name:'赤阳', c:'#ff7a6f', trim:'#ffc0b4', mul:6.60,  subs:3, mark:5 },
+  { name:'鸿蒙', c:'#ff8bc8', trim:'#ffd0e8', mul:9.40,  subs:3, mark:6 },
+  { name:'太虚', c:'#8fe8e0', trim:'#d6fffb', mul:13.40, subs:3, mark:7 },
+  { name:'混元', c:'#c9a8ff', trim:'#efe0ff', mul:19.10, subs:4, mark:8 },
+  { name:'道祖', c:'#ffe08a', trim:'#fff7d4', mul:27.20, subs:4, mark:9 },
 ];
 /* 每阶 × 每槽一个专属名称 */
 const EQUIP_NAMES = [
@@ -731,12 +880,13 @@ function equipTier(t){ return EQUIP_TIERS[clamp(t|0,0,EQUIP_TIERS.length-1)]; }
 function equipName(slot,t){ return equipTier(t).name+'·'+(EQUIP_NAMES[clamp(t|0,0,EQUIP_NAMES.length-1)][slot]||'法器'); }
 
 /* 家园建筑 */
+/* V1.8：家园不再是「只产材料」，每座建筑都把余货拿到坊市换灵石（coin/秒·级） */
 const BUILDINGS = [
-  { id:'field',  name:'灵田', icon:'herb', mat:'lingcao', rate:0.055, desc:'产出灵草，炼丹与建阵所需', costL:60,  costX:6 },
-  { id:'mine',   name:'矿脉', icon:'ingot', mat:'xuantie', rate:0.045, desc:'产出玄铁，建造与升级所需', costL:90,  costX:10 },
-  { id:'alchemy',name:'丹房', icon:'pill', mat:'lingdan', rate:0.030, desc:'产出灵丹，可直接转化为修为', costL:140, costX:16 },
-  { id:'spring', name:'灵泉', icon:'crystal', mat:'lingshi', rate:1.6,   desc:'产出灵石，商店通用货币',   costL:180, costX:22 },
-  { id:'library',name:'藏经阁',icon:'book', mat:'zhencai',rate:0.018, desc:'产出阵材，升级聚灵阵',     costL:260, costX:30 },
+  { id:'field',  name:'灵田', icon:'herb', mat:'lingcao', rate:0.055, coin:0.55, desc:'产灵草，余下的换灵石', costL:60,  costX:6 },
+  { id:'mine',   name:'矿脉', icon:'ingot', mat:'xuantie', rate:0.045, coin:0.48, desc:'产玄铁，余下的换灵石', costL:90,  costX:10 },
+  { id:'alchemy',name:'丹房', icon:'pill', mat:'lingdan', rate:0.030, coin:0.72, desc:'产灵丹，可自行化修为', costL:140, costX:16 },
+  { id:'spring', name:'灵泉', icon:'crystal', mat:'lingshi', rate:1.6, coin:0,     desc:'直接涌出灵石',       costL:140, costX:16 },
+  { id:'library',name:'藏经阁',icon:'book', mat:'zhencai',rate:0.018, coin:0.95, desc:'产阵材，藏卷亦可换钱', costL:260, costX:30 },
 ];
 const MAT_NAMES = { lingcao:'灵草', xuantie:'玄铁', lingdan:'灵丹', zhencai:'阵材', yaodan:'妖丹' };
 const MAT_ICON = { lingcao:'herb', xuantie:'ingot', lingdan:'pill', zhencai:'array', yaodan:'talis' };
@@ -745,7 +895,7 @@ const MAT_ICON = { lingcao:'herb', xuantie:'ingot', lingdan:'pill', zhencai:'arr
 const SHOP = [
   { id:'pill',   name:'聚气丹',   icon:'pill', desc:'立即增加 15 点修为进度', price:40,  act:'prog' },
   { id:'bigpill',name:'大还丹',   icon:'pill', desc:'立即增加 60 点修为进度', price:140, act:'prog60' },
-  { id:'tally',  name:'突破符',   icon:'tally', desc:'获得 1 个修为晋升道具', price:220, act:'item' },
+  { id:'tally',  name:'突破符',   icon:'tally', desc:'获得 1 个修为晋升道具', price:160, act:'item' },
   { id:'jing',   name:'晶元囊',   icon:'crystal', desc:'获得 30 晶元', price:120, act:'jing' },
   { id:'cao',    name:'灵草捆',   icon:'herb', desc:'获得 20 灵草', price:55,  act:'lingcao' },
   { id:'tie',    name:'玄铁箱',   icon:'ingot', desc:'获得 20 玄铁', price:80,  act:'xuantie' },
@@ -838,7 +988,7 @@ const EVENTS = [
 ];
 
 /* ---------- 存档 ---------- */
-let META = { talentPoints:0, reincarnations:0, godBest:0, tipSeen:false, muted:false };
+let META = { talentPoints:0, reincarnations:0, godBest:0, lastGodTitle:'', lastGodBonus:0, tipSeen:false, muted:false };
 let S = null;
 function loadMeta(){ try{ const o=JSON.parse(localStorage.getItem(META_KEY)||'null'); if(o) META=Object.assign(META,o); }catch(e){} }
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
@@ -846,8 +996,8 @@ function freshSave(nick,sect,gender,talents){
   return {
     v:1, nick, sect, gender, created:Date.now(),
     realm:0, layer:0, prog:0, totalClicks:0,
-    lingshi:120, jing:0, items:0, tongbi:30, shopStock:[], shopRolls:0,
-    mats:{ lingcao:0, xuantie:0, lingdan:0, zhencai:0, yaodan:0 },
+    lingshi:140, jing:0, items:0, tongbi:30, shopStock:[], shopRolls:0,
+    mats:{ lingcao:0, xuantie:12, lingdan:0, zhencai:0, yaodan:0 },
     clears:0, clearProgress:0, bossKills:0, bossCleared:[],
     skillShards:0, skillLv:SKILL_SLOTS.map(()=>0),
     array:{ built:false, level:0 },
@@ -855,7 +1005,7 @@ function freshSave(nick,sect,gender,talents){
     inv:[], buildings:{ field:0, mine:0, alchemy:0, spring:0, library:0 },
     talents: talents || { atk:0, cult:0, jing:0, hp:0 },
     year:1, yearTick:0, nextEventYear:5, logs:[], pendingEvents:[],
-    god:{ active:false, rank:0 }, finished:false,
+    god:{ active:false, rank:0, stage:0, title:'' }, finished:false,
   };
 }
 function saveGame(){ if(!S) return false; try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); return true; }catch(e){ return false; } }
@@ -867,7 +1017,13 @@ function loadGame(){
     S.buildings=Object.assign({field:0,mine:0,alchemy:0,spring:0,library:0},o.buildings||{});
     S.equip=Object.assign({weapon:null,robe:null,jade:null,boots:null,hairpin:null,charm:null},o.equip||{});
     S.array=Object.assign({built:false,level:0},o.array||{});
-    S.god=Object.assign({active:false,rank:0},o.god||{});
+    S.god=Object.assign({active:false,rank:0,stage:0,title:''},o.god||{});
+    /* 旧档只有「晶元凝聚」的 rank，按已凝聚阶数换算成神界挑战进度 */
+    if(!o.god||o.god.stage===undefined){
+      S.god.stage=clamp(S.god.rank,0,GOD_STAGES.length);
+      S.god.title=S.god.rank>0?GOD_NAMES[S.god.rank-1]:'';
+    }
+    if(S.god.rank>0&&!S.god.title) S.god.title=GOD_NAMES[clamp(S.god.rank-1,0,GOD_NAMES.length-1)];
     S.inv=o.inv||[]; S.logs=o.logs||[];
     /* 旧存档可能积压了一串奇遇，读档时只留最近一个，避免开局连弹选择题 */
     S.pendingEvents=Array.isArray(o.pendingEvents)?o.pendingEvents.slice(-1):[];
@@ -901,14 +1057,32 @@ function canBreak(){
   if(S.prog < realm().need) return false;
   const c=breakCost(); return S.items>=c.item && S.jing>=c.jing;
 }
+/* ---------- V1.8 修为本位 ----------
+ * 每一小层按所在大境界给固定成长，跨大境界时「累计不清零」；
+ * 从练气十层进筑基前期不再倒扣攻击（旧式 r*8 + l*2 会 -10）。
+ * 练气每层 +3 攻 / +14 气血，往后每境按 1.78 / 1.62 倍递增，
+ * 因此修为突破才是主要数值来源，装备只是补益。 */
+const REALM_ATK_GROW=1.78, REALM_HP_GROW=1.62;
+function layerAtkGain(r){ return Math.round(3*Math.pow(REALM_ATK_GROW,clamp(r,0,REALMS.length-1))); }
+function layerHpGain(r){ return Math.round(14*Math.pow(REALM_HP_GROW,clamp(r,0,REALMS.length-1))); }
+function realmAtk(r,l){
+  r=clamp(r,0,REALMS.length-1); let v=0;
+  for(let i=0;i<r;i++) v+=REALMS[i].layers.length*layerAtkGain(i);
+  return v+clamp(l,0,REALMS[r].layers.length-1)*layerAtkGain(r);
+}
+function realmHp(r,l){
+  r=clamp(r,0,REALMS.length-1); let v=0;
+  for(let i=0;i<r;i++) v+=REALMS[i].layers.length*layerHpGain(i);
+  return v+clamp(l,0,REALMS[r].layers.length-1)*layerHpGain(r);
+}
 function atkPower(r,l){
   r=r===undefined?S.realm:r; l=l===undefined?S.layer:l;
   const q=sect().atk, t=1+S.talents.atk*0.12;
-  return Math.round((12 + equipSum('atk') + r*8 + l*2 + S.bossKills*2) * q * t * (1+S.god.rank*0.15));
+  return Math.round((12 + realmAtk(r,l) + equipSum('atk') + S.bossKills*2) * q * t * (1+S.god.rank*0.15));
 }
-function maxHp(r){
-  r=r===undefined?S.realm:r;
-  return Math.round((100 + equipSum('hp') + r*30 + S.talents.hp*20) * sect().hp * (1+S.god.rank*0.1));
+function maxHp(r,l){
+  r=r===undefined?S.realm:r; l=l===undefined?S.layer:l;
+  return Math.round((100 + realmHp(r,l) + equipSum('hp') + S.talents.hp*20) * sect().hp * (1+S.god.rank*0.1));
 }
 function speedBonus(){ return equipSum('speed') + S.talents.atk*0.01; }
 function defRate(){ return Math.min(0.65, equipSum('def') + S.talents.hp*0.01); }
@@ -920,7 +1094,7 @@ function jingBonus(r){
 /* 属性快照 / 下一层突破的数值提升（用于界面明确标出） */
 function statSnapshot(r,l){
   r=r===undefined?S.realm:r; l=l===undefined?S.layer:l;
-  return { atk:atkPower(r,l), hp:maxHp(r), def:defRate(), speed:speedBonus(), cult:cultBonus(), jing:jingBonus(r) };
+  return { atk:atkPower(r,l), hp:maxHp(r,l), def:defRate(), speed:speedBonus(), cult:cultBonus(), jing:jingBonus(r) };
 }
 function nextBreakPos(){
   const R=realm();
@@ -1159,6 +1333,8 @@ const SCREENS=['title','create','game','home','shop','dungeon'];
 function showScreen(id){
   SCREENS.forEach(k=>$(k).classList.toggle('on',k===id));
   CUR_SCREEN=id;
+  /* 按场景切曲；副本/妖王/神界的曲子由 startDungeon 再细调 */
+  if(typeof setBgmTheme==='function') setBgmTheme(id==='dungeon'?'dungeon':'main');
 }
 let CUR_SCREEN='title';
 
@@ -1247,8 +1423,9 @@ const TALENT_INFO={ atk:['攻伐','法术伤害 +12%/点'], cult:['苦修','自�
 function renderTalentCreate(){
   const box=$('talentCreate');
   if(META.talentPoints<=0){ box.innerHTML='前世还没成过神，暂时没有天赋点。'; return; }
-  box.innerHTML=`<div style="color:var(--gold);margin-bottom:8px">可分配：<b id="tpLeft">${talentLeft()}</b> / ${META.talentPoints}（上回成神攒下的）</div>
-   <div class="grid2">${Object.keys(TALENT_INFO).map(k=>`<div class="mini-card"><b>${TALENT_INFO[k][0]} · ${createState.talents[k]}</b><p>${TALENT_INFO[k][1]}</p>
+  box.innerHTML=`<div style="color:var(--gold);margin-bottom:8px">可分配：<b id="tpLeft">${talentLeft()}</b> / ${META.talentPoints}（上回成神攒下的）</div>`+
+   (META.lastGodTitle?`<div class="mini-card" style="margin-bottom:9px;border-color:var(--gold)"><b>上一世你成为了「${META.lastGodTitle}」</b><p>神位折算，额外为你增加 <b class="gold-t">+${META.lastGodBonus}</b> 点天赋。</p></div>`:'')+
+   `<div class="grid2">${Object.keys(TALENT_INFO).map(k=>`<div class="mini-card"><b>${TALENT_INFO[k][0]} · ${createState.talents[k]}</b><p>${TALENT_INFO[k][1]}</p>
    <button class="btn sm" data-t="${k}" ${talentLeft()<=0?'disabled':''}>+ 加一点</button> <button class="btn ghost sm" data-m="${k}" ${createState.talents[k]<=0?'disabled':''}>−</button></div>`).join('')}</div>`;
   box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ if(talentLeft()>0){ createState.talents[b.dataset.t]++; renderTalentCreate(); } });
   box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ if(createState.talents[b.dataset.m]>0){ createState.talents[b.dataset.m]--; renderTalentCreate(); } });
@@ -1274,7 +1451,7 @@ function renderGame(){
 function hudHTML(){
   const sec=sect(), R=realm(), c=breakCost();
   return `<div class="who"><div class="av">${charSVG({sect:S.sect,gender:S.gender,realm:S.realm,god:S.god.rank})}</div>
-    <div><b>${S.nick}</b><small>${sec.name} · ${S.gender==='f'?'女修':'男修'} · 仙历 ${S.year} 年</small></div></div>
+    <div><b>${S.nick}</b><small>${sec.name} · ${S.gender==='f'?'女修':'男修'}${godTitle()?' · '+godTitle():''} · 仙历 ${S.year} 年</small></div></div>
     <div class="realm-box"><div class="realm-top"><b style="color:${R.color}">${realmName()}</b>
       <span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?' · <span class="jade-t">可突破</span>':''}</span></div>
       <div class="bar"><i style="width:${clamp(S.prog/R.need*100,0,100)}%;background:linear-gradient(90deg,${R.color}66,${R.color})"></i></div>
@@ -1286,12 +1463,12 @@ function hudHTML(){
       <div class="r">${icon('tally')}突破符 <b>${S.items}</b></div>
       <div class="r">${icon('clears')}通关 <b>${S.clears}</b></div>
     </div>
-    <button class="audio-btn" aria-label="音效开关"></button><button class="menu-btn" id="menuBtn">主菜单</button>`;
+    <button class="music-btn" aria-label="切换曲目"></button><button class="audio-btn" aria-label="音效开关"></button><button class="menu-btn" id="menuBtn">主菜单</button>`;
 }
 function updateGame(){
   if(CUR_SCREEN!=='game'||!S) return;
   const R=realm();
-  const who=$('hud').querySelector('.who small'); if(who) who.textContent=`${sect().name} · ${S.gender==='f'?'女修':'男修'} · 仙历 ${S.year} 年`;
+  const who=$('hud').querySelector('.who small'); if(who) who.textContent=`${sect().name} · ${S.gender==='f'?'女修':'男修'}${godTitle()?' · '+godTitle():''} · 仙历 ${S.year} 年`;
   const rt=$('hud').querySelector('.realm-top');
   if(rt) rt.innerHTML=`<b style="color:${R.color}">${realmName()}</b><span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?' · <span class="jade-t">可突破</span>':''}</span>`;
   const bar=$('hud').querySelector('.bar>i'); if(bar){ bar.style.width=clamp(S.prog/R.need*100,0,100)+'%'; bar.style.background=`linear-gradient(90deg,${R.color}66,${R.color})`; }
@@ -1351,7 +1528,8 @@ function genEquip(forceQ,forceTier){
   const Q=QUALITIES[qi];
   /* 境界阶位：不同修为掉不同系列的装备（图标 / 名称 / 数值 / 副词条皆不同） */
   const tier=forceTier===undefined?clamp(S.realm+(Math.random()<0.16?1:0),0,EQUIP_TIERS.length-1):clamp(forceTier,0,EQUIP_TIERS.length-1);
-  const T=equipTier(tier), scale=Q.mul*T.mul*(1+S.realm*0.10);
+  /* V1.8：去掉额外的境界系数（阶位本身已随境界走），避免装备数值二次膨胀 */
+  const T=equipTier(tier), scale=Q.mul*T.mul;
   const base=BASE_EQUIP_STAT[slot.stat];
   const val=+(base*scale*rnd(0.9,1.15)).toFixed(slot.stat==='hp'||slot.stat==='atk'?1:3);
   const subs=[];
@@ -1431,7 +1609,7 @@ function equipIt(uid){
   const i=S.inv.findIndex(x=>x.uid===uid); if(i<0) return;
   const it=S.inv[i]; const old=S.equip[it.slot];
   S.inv.splice(i,1); if(old) S.inv.push(old); S.equip[it.slot]=it;
-  saveGame(); toast(`已穿戴 ${it.name}`);
+  saveGame(); sfx('equip'); toast(`已穿戴 ${it.name}`);
 }
 function unequipIt(slot){ const it=S.equip[slot]; if(!it) return; S.equip[slot]=null; S.inv.push(it); saveGame(); }
 function sellIt(uid){
@@ -1475,12 +1653,12 @@ function renderShopScene(){
     const x=SHOP.find(z=>z.id===it.id);
     if(S.lingshi<it.price){ toast('灵石不够',true); return; }
     S.lingshi-=it.price; it.sold=true; buyEffect(x);
-    saveGame(); renderShopScene(); toast('购入 '+x.name);
+    saveGame(); renderShopScene(); sfx('buy'); toast('购入 '+x.name);
   });
 }
 function refreshShop(){
   if(S.tongbi<SHOP_REFRESH_COST){ toast('铜币不够',true); return; }
-  S.tongbi-=SHOP_REFRESH_COST; S.shopRolls++; rollShop(); renderShopScene();
+  S.tongbi-=SHOP_REFRESH_COST; S.shopRolls++; rollShop(); renderShopScene(); sfx('buy');
   toast('货架换了一批新货');
 }
 function buyEffect(x){
@@ -1498,7 +1676,7 @@ function buyEffect(x){
 }
 function buy(id){
   const x=SHOP.find(a=>a.id===id); if(!x||S.lingshi<x.price) return;
-  S.lingshi-=x.price; buyEffect(x); saveGame(); toast('购入 '+x.name);
+  S.lingshi-=x.price; buyEffect(x); saveGame(); sfx('buy'); toast('购入 '+x.name);
 }
 
 /* ---------- 家园：独立场景，点地块建造 ---------- */
@@ -1517,7 +1695,7 @@ function renderHomeScene(){
     const b=BUILDINGS.find(z=>z.id===p.id), lv=S.buildings[p.id]||0;
     return '<div class="plot '+(lv?'built':'')+'" data-p="'+p.id+'" style="left:'+p.x+'%;top:'+p.y+'%">'+
       '<div class="disc">'+icon(b.icon)+'<span class="lv">'+(lv?'Lv.'+lv:'空地')+'</span></div>'+
-      '<div class="nm">'+(lv?b.name:'建 '+b.name)+'<small>'+(lv?'+'+(b.rate*lv).toFixed(2)+'/秒':'点一下起造')+'</small></div></div>';
+      '<div class="nm">'+(lv?b.name:'建 '+b.name)+'<small>'+(lv?'+'+(b.rate*lv).toFixed(2)+'/秒'+(b.coin?' · 灵石 +'+(b.coin*lv).toFixed(2)+'/秒':''):'点一下起造')+'</small></div></div>';
   }).join('');
   [...$('homePlots').children].forEach(el=>el.onclick=()=>{ openPlotModal(el.dataset.p); });
 }
@@ -1525,8 +1703,8 @@ function openPlotModal(id){
   const b=BUILDINGS.find(z=>z.id===id), lv=S.buildings[id]||0, c=buildCost(b,lv);
   const m=openModal((lv?'升级 · ':'建造 · ')+b.name,'','<button class="btn ghost" id="plClose">关闭</button>');
   m.body.innerHTML='<div class="mini-card"><b>'+icon(b.icon)+' '+b.name+(lv?' · Lv.'+lv:'')+'</b>'+
-    '<p>'+b.desc+'<br>当前产出：'+(lv?'+'+(b.rate*lv).toFixed(2)+' '+(b.mat==='lingshi'?'灵石':MAT_NAMES[b.mat])+'/秒':'尚未建造')+
-    '<br>下一级：'+(b.mat==='lingshi'?'灵石':MAT_NAMES[b.mat])+' +'+b.rate.toFixed(2)+'/秒</p></div>'+
+    '<p>'+b.desc+'<br>当前产出：'+(lv?'+'+(b.rate*lv).toFixed(2)+' '+(b.mat==='lingshi'?'灵石':MAT_NAMES[b.mat])+'/秒'+(b.coin?' · 灵石 +'+(b.coin*lv).toFixed(2)+'/秒':''):'尚未建造')+
+    '<br>下一级：'+(b.mat==='lingshi'?'灵石':MAT_NAMES[b.mat])+' +'+b.rate.toFixed(2)+'/秒'+(b.coin?' · 灵石 +'+b.coin.toFixed(2)+'/秒':'')+'</p></div>'+
     '<div class="progress-line"><span>所需</span><span>灵石 <b class="gold-t">'+c.lingshi+'</b> · 玄铁 <b class="gold-t">'+c.xuantie+'</b></span></div>'+
     '<div class="progress-line"><span>持有</span><span>灵石 '+fmt(S.lingshi)+' · 玄铁 '+fmt(S.mats.xuantie)+'</span></div>'+
     '<button class="btn gold" id="plBuild" style="width:100%;margin-top:12px" '+
@@ -1535,7 +1713,7 @@ function openPlotModal(id){
   $('plBuild').onclick=()=>{
     if(S.lingshi<c.lingshi||S.mats.xuantie<c.xuantie) return;
     S.lingshi-=c.lingshi; S.mats.xuantie-=c.xuantie; S.buildings[id]=lv+1;
-    saveGame(); closeModal(); toast(b.name+(lv?'升至':'建成')+' Lv.'+(lv+1)); renderHomeScene();
+    saveGame(); closeModal(); sfx('build'); toast(b.name+(lv?'升至':'建成')+' Lv.'+(lv+1)); renderHomeScene();
     const el=document.querySelector('[data-p="'+id+'"] .disc');
     if(el){ el.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:520}); }
   };
@@ -1597,8 +1775,11 @@ function openCodex(){
     修炼 ×${st.cult.toFixed(2)}　晶元效率 ×${st.jing.toFixed(2)}</p>
     <div class="progress-line"><span>下一层突破提升</span><b class="jade-t">${breakGainText(g)}</b></div></div>`;
   h+=`<div class="sec-title" style="margin:12px 0 8px">每突破一层的数值成长</div>`;
-  h+=`<div class="mini-card" style="margin-bottom:10px"><p>练气期每上一层：<b>攻击 +${Math.round(2*sect().atk*(1+S.talents.atk*0.12)*(1+S.god.rank*0.15))}</b>（气血不变）<br>
-    每进一个大境界：<b>攻击 +${Math.round(8*sect().atk*(1+S.talents.atk*0.12)*(1+S.god.rank*0.15))}</b>　<b>气血 +${Math.round(30*sect().hp*(1+S.god.rank*0.1))}</b>　晶元效率 ×${((1+(S.realm+1)*0.35)/(1+S.realm*0.35)).toFixed(2)}</p></div>`;
+  const R0=realm(), q=sect().atk*(1+S.talents.atk*0.12)*(1+S.god.rank*0.15), qh=sect().hp*(1+S.god.rank*0.1);
+  h+=`<div class="mini-card" style="margin-bottom:10px"><p><b>修为本位</b>：每一小层都涨攻伐与气血，跨大境界累计不清零。<br>
+    ${R0.name}每上一层：<b>攻击 +${Math.round(layerAtkGain(S.realm)*q)}</b>　<b>气血 +${Math.round(layerHpGain(S.realm)*qh)}</b><br>
+    ${S.realm<REALMS.length-1?`下一境 ${REALMS[S.realm+1].name}每上一层：<b>攻击 +${Math.round(layerAtkGain(S.realm+1)*q)}</b>　<b>气血 +${Math.round(layerHpGain(S.realm+1)*qh)}</b><br>`:''}
+    装备只作补益 · 晶元效率 ×${((1+(S.realm+1)*0.35)/(1+S.realm*0.35)).toFixed(2)}</p></div>`;
   h+=`<div class="sec-title" style="margin:12px 0 8px">境界自悟道法</div>`;
   h+=`<div class="mini-card" style="margin-bottom:10px"><p>${SKILL_SLOTS.map((s,i)=>`${REALMS[s.realm].name}：<b style="color:${skillColor(i)}">${skillName(i)}</b>`).join('<br>')}</p></div>`;
   h+=`<div class="sec-title" style="margin:12px 0 8px">十境秘境 · 妖王谱</div>`;
@@ -1608,7 +1789,7 @@ function openCodex(){
     <p>${r.desc}<br>小层：${r.layers.join(' / ')}　·　秘境每 ${r.clear} 关得 1 突破符<br>
     <b style="color:${ds.tint}">秘境「${ds.name}」</b>：${ds.desc}<br>
     <b style="color:${bs.c}">妖王「${bs.name}」</b>：${fmt(bs.hp)} 气血 · ${bs.atk} 攻 · ${bs.skill}${S.bossCleared.includes(i)?' · <span class="jade-t">已伏诛</span>':''}</p></div>`; }).join('');
-  h+=`<div class="mini-card"><b>神位</b><p>${GOD_RANKS.join(' → ')}<br>成神后入神界凝聚神位，或转世化为天赋点。</p></div>`;
+  h+=`<div class="mini-card"><b>神界 · 诸神</b><p>${GOD_NAMES.join(' → ')}<br>成神后逐位挑战，胜者继承神位；一档一尊，打完最后一位以最终神位结算，转世额外 +3 天赋。</p></div>`;
   m.body.innerHTML=h; $('cdClose').onclick=closeModal;
 }
 
@@ -1642,42 +1823,62 @@ function doBreak(){
 function ascendPrompt(){
   const m=openModal('成了神，往哪走','',`<button class="btn ghost" id="asLater">稍后再定</button>`,true);
   m.body.innerHTML=`<div class="event-text">到顶了。往后有两条路。
-一是进神界接着修，一级级攒神位；
-二是把这身道果散了，换成天赋点，下回开新档时开局就能加点，从头再走一遍。</div>
+一是进神界，逐位挑战诸神，继承神位后接着修；打完最后一位神才算真正通关。
+二是把这身道果散了，按最终神位折算天赋点，下回开新档时开局就能加点。</div>
   <div class="progress-line"><span>当前境界</span><b class="gold-t">${realmName()}</b></div>
   <div class="progress-line"><span>已通关 ${S.clears} 关 · 击败 BOSS ${S.bossKills} 次 · 仙历 ${S.year} 年</span></div>
   <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-   <button class="btn gold" id="asGod" style="flex:1">进神界 · 攒神位</button>
+   <button class="btn gold" id="asGod" style="flex:1">进神界 · 挑战诸神</button>
    <button class="btn" id="asRe" style="flex:1">散道果 · 换天赋点</button></div>`;
   $('asLater').onclick=closeModal;
-  $('asGod').onclick=()=>{ S.god.active=true; closeModal(); addLog('往神界去了。',true); saveGame(); toast('神界开了'); renderGame(); openGod(); };
+  $('asGod').onclick=()=>{ S.god.active=true; closeModal(); addLog('往神界去了，六位神明在前头等着。',true); saveGame(); toast('神界开了'); renderGame(); openGod(); };
   $('asRe').onclick=()=>{ reincarnate(); };
 }
 function reincarnate(){
-  const pts=3+Math.floor(S.realm/2)+S.god.rank*2;
-  META.talentPoints+=pts; META.reincarnations++; META.godBest=Math.max(META.godBest,S.god.rank); saveMeta();
+  const bonus=godBonusPts(), title=godTitle();
+  const pts=3+Math.floor(S.realm/2)+bonus;
+  META.talentPoints+=pts; META.reincarnations++;
+  META.godBest=Math.max(META.godBest,S.god.rank);
+  META.lastGodTitle=title; META.lastGodBonus=bonus;
+  saveMeta(); sfx('talent');
   clearSave(); closeModal();
   createState={ sect:'jian', gender:'m', nick:randomNick(), talents:{atk:0,cult:0,jing:0,hp:0} };
   $('nickInput').value=createState.nick;
   renderCreate(); showScreen('create');
-  toast(`散干净了，下回开档有 ${pts} 点可加`);
+  toast(title?`上一世你成为了「${title}」<br>额外 +${bonus} 点天赋，共 ${pts} 点可加`:`散干净了，下回开档有 ${pts} 点可加`);
 }
+/* V1.8 神界：成神后逐位挑战诸神，胜则继承其神位（一档只承一尊） */
 function openGod(){
-  const m=openModal('神界 · 神位','',`<button class="btn ghost" id="gdClose">关闭</button>`);
+  const m=openModal('神界 · 诸神之位','',`<button class="btn ghost" id="gdClose">关闭</button>`);
   const render=()=>{
-    const r=S.god.rank, cost=godRankCost(r);
-    let h=`<p class="muted" style="font-size:12px;line-height:1.9;margin:0 0 12px">成神之后可入神界凝聚神位。每晋一阶，攻伐、气血、修炼与晶元效率全面提升。</p>`;
-    h+=`<div class="mini-card"><b>当前神位：${r?GOD_RANKS[Math.min(r-1,GOD_RANKS.length-1)]:'未入神界'}</b>
-      <p>神位加成：全属性 ×${(1+r*0.15).toFixed(2)} · 晶元效率 ×${(1+r*0.2).toFixed(2)}</p></div>`;
-    h+=`<div class="sec-title" style="margin:14px 0 8px">神位序列</div><div class="grid2">`+
-      GOD_RANKS.map((g,i)=>`<div class="mini-card" style="border-color:${i<r?'var(--gold)':'var(--line)'}"><b style="color:${i<r?'var(--gold)':'var(--dim)'}">${i+1}. ${g} ${i<r?'✓':''}</b><p>凝聚需 ${godRankCost(i)} 晶元 · 通关 ${(i+1)*5} 关</p></div>`).join('')+`</div>`;
-    if(!S.finished) h+=`<p class="red-t" style="font-size:12px;margin-top:12px">尚未成神，需一路突破至成神境方可凝聚神位。</p>`;
-    else if(r<GOD_RANKS.length) h+=`<button class="btn gold" id="gdUp" style="margin-top:14px;width:100%" ${(S.jing>=cost&&S.clears>=(r+1)*5)?'':'disabled'}>凝聚「${GOD_RANKS[r]}」· ${cost} 晶元 / 通关 ${(r+1)*5} 关</button>`;
-    if(S.finished) h+=`<button class="btn ghost" id="gdRe" style="margin-top:9px;width:100%">散去道果 · 换天赋点</button>`;
+    const r=S.god.rank, nx=godStageOpen(), last=META.lastGodTitle;
+    let h=`<p class="muted" style="font-size:12px;line-height:1.9;margin:0 0 12px">成神之后不必急着转世。神界还有六位神明坐镇，逐一挑战，胜了便继承其神位；<b>一个存档同时只承一尊</b>，后来者覆盖前者，打完最后一位便以最终神位结算。</p>`;
+    h+=`<div class="mini-card" style="border-color:${r?'var(--gold)':'var(--line)'}"><b>当前神位：${r?'「'+godTitle()+'」':'尚未继承'}</b>
+      <p>神位加成：攻击 ×${(1+r*0.15).toFixed(2)} · 气血 ×${(1+r*0.1).toFixed(2)} · 修炼 ×${(1+r*0.08).toFixed(2)} · 晶元 ×${(1+r*0.2).toFixed(2)}<br>
+      已伏 ${S.god.stage} / ${GOD_STAGES.length} 位 · 转世时额外天赋 +${godBonusPts()}${last?'<br>上一世：<b class="gold-t">「'+last+'」</b>':''}</p></div>`;
+    h+=`<div class="sec-title" style="margin:14px 0 8px">神界 · 六位神明</div><div class="grid2">`+
+      GOD_STAGES.map((g,i)=>{
+        const done=i<S.god.stage, cur=i===nx;
+        return `<div class="mini-card" style="border-color:${cur?'var(--gold)':(done?'#8fd8aa':'var(--line)')}">
+          <b style="color:${cur?'var(--gold)':(done?'#5fa886':'var(--dim)')}">${i+1}. ${g.title} ${done?'✓':(cur?'· 可挑战':'')}</b>
+          <p>${g.desc}<br>${fmt(g.hp)} 气血 · ${g.atk} 攻 · ${g.skill}</p></div>`;
+      }).join('')+`</div>`;
+    if(!S.finished) h+=`<p class="red-t" style="font-size:12px;margin-top:12px">尚未成神，需一路突破至成神境方可入神界。</p>`;
+    else if(nx>=0) h+=`<button class="btn gold" id="gdFight" style="margin-top:14px;width:100%">挑战下一位 · ${godDef(nx).name}</button>`;
+    else h+=`<p class="jade-t" style="font-size:12px;margin-top:12px">诸神皆伏 · 最终神位「${godTitle()}」已定，转世时额外 +3 天赋。</p>`;
+    /* 转世攒下的天赋点，随时可在此投进当前存档，避免点数「看不见」 */
+    h+=`<div class="sec-title" style="margin:14px 0 8px">前世道果 · 天赋</div><div class="mini-card"><b>可分配天赋点 <span class="gold-t">${META.talentPoints}</span></b>
+      <p>上一世留下的点数，开新档时可分配；也可以现在直接投到这一世。</p><div class="grid2">`+
+      Object.keys(TALENT_INFO).map(k=>`<button class="btn sm" data-gt="${k}" ${META.talentPoints<=0?'disabled':''}>${TALENT_INFO[k][0]} +1（现 ${S.talents[k]}）</button>`).join('')+`</div></div>`;
+    if(S.finished) h+=`<button class="btn ghost" id="gdRe" style="margin-top:9px;width:100%">散去道果 · 转世换天赋点</button>`;
     m.body.innerHTML=h;
-    if($('gdUp')) $('gdUp').onclick=()=>{ S.jing-=cost; S.god.rank++; META.godBest=Math.max(META.godBest,S.god.rank); saveMeta();
-      addLog(`在神界升到了 ${GOD_RANKS[S.god.rank-1]}。`,true); saveGame(); toast(`升到 ${GOD_RANKS[S.god.rank-1]}`); $('cult').innerHTML=charSVG({sect:S.sect,gender:S.gender,realm:S.realm,god:S.god.rank}); render(); updateGame(); };
+    if($('gdFight')) $('gdFight').onclick=()=>{ closeModal(); tryGod(); };
     if($('gdRe')) $('gdRe').onclick=()=>{ closeModal(); reincarnate(); };
+    m.body.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{
+      if(META.talentPoints<=0) return;
+      META.talentPoints--; S.talents[b.dataset.gt]++; saveMeta(); saveGame();
+      sfx('talent'); toast(`${TALENT_INFO[b.dataset.gt][0]} +1`); render(); updateGame();
+    });
   };
   $('gdClose').onclick=closeModal; render();
 }
@@ -1690,7 +1891,9 @@ function tick(){
   if(CUR_SCREEN==='title'||CUR_SCREEN==='create') return;
   /* 家园产出 */
   BUILDINGS.forEach(b=>{ const lv=S.buildings[b.id]||0; if(!lv) return;
-    const v=b.rate*lv; if(b.mat==='lingshi') S.lingshi+=v; else S.mats[b.mat]+=v; });
+    const v=b.rate*lv; if(b.mat==='lingshi') S.lingshi+=v; else S.mats[b.mat]+=v;
+    /* 余货拿到坊市换灵石：家园本身也是灵石来源，不必只靠副本 */
+    if(b.coin) S.lingshi+=b.coin*lv; });
   /* 灵丹自动转修为 */
   if(S.mats.lingdan>=1){ const n=Math.floor(S.mats.lingdan); S.mats.lingdan-=n; S.prog+=n*4; }
   /* 聚灵阵 */
@@ -1731,12 +1934,18 @@ function tryBoss(){
   if(st<0){ toast(bossStatusText(),true); return; }
   transitionTo('妖 王',bossDef(st).name+' · 此境只此一战',()=>startDungeon('boss'));
 }
+function tryGod(){
+  const st=godStageOpen();
+  if(st<0){ toast(S.god.rank>=GOD_STAGES.length?'诸神已定，可散去道果':'成神后方可入神界',true); return; }
+  transitionTo('神 界',godDef(st).name+' · 夺其神位',()=>startDungeon('god'));
+}
 function startDungeon(mode){
   if(!S) return;
-  const stage=mode==='boss'?bossStageOpen():-1;
+  const stage=mode==='boss'?bossStageOpen():(mode==='god'?godStageOpen():-1);
   if(mode==='boss'&&stage<0){ toast(bossStatusText(),true); return; }
+  if(mode==='god'&&stage<0){ toast(S.god.rank>=GOD_STAGES.length?'诸神已定，可散去道果':'成神后方可入神界',true); return; }
   const arena=$('dgArena'), cv=$('arenaCanvas');
-  DG={ mode, wave:mode==='boss'?(stage+1):(S.clears+1), stage, ds:dungeonStage(), quota:0, spawned:0, spawnT:0,
+  DG={ mode, wave:mode==='wave'?(S.clears+1):(stage+1), stage, ds:dungeonStage(), quota:0, spawned:0, spawnT:0,
        monsters:[], shots:[], mobShots:[], warnings:[], skFx:[], fx:[], sparks:[],
        px:0, py:0, hp:maxHp(), maxhp:maxHp(), atkT:0,
        boss:null, over:false, running:true, keys:{}, joy:{dx:0,dy:0}, img:dgSprite(), mobImgs:preloadMobs(),
@@ -1744,17 +1953,20 @@ function startDungeon(mode){
        skillCd:SKILL_SLOTS.map((s,i)=>skillCd(i)*0.55), skillBudget:0,
        poison:null, slow:0, guard:0 };
   showScreen('dungeon');
-  $('dgBg').src=bgAsset(mode==='boss'?'boss':DG.ds.bg);
-  $('dgBg').style.filter=mode==='boss'?'none':`saturate(1.06) sepia(.08) hue-rotate(${Math.round(S.realm*13-20)}deg)`;
+  $('dgBg').src=bgAsset(mode==='wave'?DG.ds.bg:'boss');
+  $('dgBg').style.filter=mode==='wave'?`saturate(1.06) sepia(.08) hue-rotate(${Math.round(S.realm*13-20)}deg)`:
+    (mode==='god'?`saturate(1.3) hue-rotate(${stage*52}deg) brightness(1.06)`:'none');
   dgResize();
-  $('dgTitle').textContent = mode==='boss'?`BOSS · ${bossDef(stage).name}`:`${DG.ds.name} · 第 ${DG.wave} 关`;
-  $('dgTip').textContent = mode==='boss'?'':DG.ds.desc;
-  if(mode==='boss'){
-    const d=bossDef(stage);
+  $('dgTitle').textContent = mode==='wave'?`${DG.ds.name} · 第 ${DG.wave} 关`:
+    (mode==='god'?`神界 · ${godDef(stage).name}`:`BOSS · ${bossDef(stage).name}`);
+  $('dgTip').textContent = mode==='wave'?DG.ds.desc:(mode==='god'?godDef(stage).desc:'');
+  if(mode!=='wave'){
+    const d=mode==='god'?godDef(stage):bossDef(stage);
     DG.boss={ x:0, y:0, hp:d.hp, maxhp:d.hp, r:44, spd:d.spd, dmg:d.atk,
       color:d.c, kind:'boss', cd:0, name:d.name, skill:d.skill, c:d.c, lv:d.lv, skCd:4.2, wind:0, wx:0, wy:0 };
-  } else DG.quota=Math.min(26,5+DG.wave*2+DG.ds.quota);
+  } else DG.quota=Math.min(16,4+Math.floor(DG.wave*0.9)+DG.ds.quota);
   dgOverlay('hide'); updateDgHud();
+  if(typeof setBgmTheme==='function') setBgmTheme(mode==='god'?'god':(mode==='boss'?'boss':'dungeon'));
   cancelAnimationFrame(DG._raf); DG._raf=requestAnimationFrame(dgLoop);
 }
 function dgResize(){
@@ -1774,7 +1986,7 @@ function updateDgHud(){
   let st='';
   if(DG.poison) st+=' ☠毒'; if(DG.slow>0) st+=' ❄缓'; if(DG.guard>0) st+=' ✦护体';
   $('dgHp').textContent=`气血 ${Math.max(0,Math.round(DG.hp))}/${DG.maxhp}${st}`;
-  $('dgWave').textContent=DG.mode==='boss'?`妖王 ${Math.max(0,Math.round(DG.boss.hp))}/${DG.boss.maxhp}`:`妖物 ${DG.monsters.length} · 余 ${Math.max(0,DG.quota-DG.spawned)}`;
+  $('dgWave').textContent=DG.mode!=='wave'?`${DG.mode==='god'?'神明':'妖王'} ${Math.max(0,Math.round(DG.boss.hp))}/${DG.boss.maxhp}`:`妖物 ${DG.monsters.length} · 余 ${Math.max(0,DG.quota-DG.spawned)}`;
 }
 function dgExit(){
   if(DG){ DG.running=false; cancelAnimationFrame(DG._raf); DG=null; }
@@ -1783,10 +1995,16 @@ function dgExit(){
   });
 }
 function dgOverWin(){
-  DG.over=true; DG.running=false; sfx('win');
-  if(DG.mode==='boss') bossReward(); else waveReward();
+  DG.over=true; DG.running=false; sfx(DG.mode==='god'?'god':'win');
+  if(DG.mode==='god') godReward(); else if(DG.mode!=='wave') bossReward(); else waveReward();
   let btns;
-  if(DG.mode==='boss'){
+  if(DG.mode==='god'){
+    const nx=godStageOpen();
+    const tip=nx>=0?`下一位「${godDef(nx).name}」已现身，可继续挑战`:'诸神皆伏，最终神位已定 · 可散去道果转世';
+    btns=`<p class="muted" style="font-size:12px">${tip}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn gold" id="dgBack">回洞府</button>${nx>=0?'<button class="btn" id="dgGodNext">再战下一位神</button>':''}</div>`;
+  } else if(DG.mode!=='wave'){
     const nx=S.realm+1;
     const tip=nx<BOSS_STAGES.length?`本境妖王已伏诛，突破至 ${REALMS[nx].name} 可解锁下一位「${bossDef(nx).name}」`:'诸境妖王尽伏';
     btns=`<p class="muted" style="font-size:12px">${tip}</p>
@@ -1797,10 +2015,11 @@ function dgOverWin(){
       <button class="btn gold" id="dgNext">接着打 · ${DG.ds.name} 第 ${S.clears+1} 关</button>
       <button class="btn ghost" id="dgBack">回洞府</button></div>`;
   }
-  dgOverlay(`<h2>${DG.mode==='boss'?'妖王伏诛':'此关已破'}</h2>
+  dgOverlay(`<h2>${DG.mode==='god'?'神位继承':(DG.mode!=='wave'?'妖王伏诛':'此关已破')}</h2>
     <p id="dgRewardText" style="color:var(--jade);max-width:420px"></p>${btns}`);
   $('dgRewardText').innerText=DG.rewardText||'';
   if($('dgNext')) $('dgNext').onclick=()=>startDungeon('wave');
+  if($('dgGodNext')) $('dgGodNext').onclick=()=>startDungeon('god');
   $('dgBack').onclick=dgExit;
 }
 function dgOverLose(){
@@ -1827,10 +2046,28 @@ function bossReward(){
   S.skillShards=(S.skillShards||0)+shards;
   const zc=8+S.bossKills*4, xz=10+S.bossKills*3, ls=160+S.bossKills*90, jing=40+S.bossKills*20;
   S.mats.zhencai+=zc; S.mats.xuantie+=xz; S.lingshi+=ls; S.jing+=jing; S.tongbi+=50+S.bossKills*12;
+  S.items+=1;
   const it=genEquip(QUALITIES[Math.min(6,2+Math.floor(S.bossKills/2))].id,clamp(st,0,EQUIP_TIERS.length-1)); gainEquip(it);
-  DG.rewardText=`妖王伏诛！晶元效率永久 +25%（现 ×${(1+S.bossKills*0.25).toFixed(2)}）<br>悟道残页 +${shards}（可升级境界技能）· 阵材 +${zc} · 玄铁 +${xz}<br>灵石 +${ls} · 晶元 +${jing} · ${QUALITIES.find(q=>q.id===it.q).name}${it.name}`;
-  addLog(`打倒了 ${bossDef(st).name}，本境妖王不再现世；残页到手 ${shards} 枚。`,true);
+  DG.rewardText=`妖王伏诛！晶元效率永久 +25%（现 ×${(1+S.bossKills*0.25).toFixed(2)}）<br>突破符 +1 · 悟道残页 +${shards}（可升级境界技能）<br>阵材 +${zc} · 玄铁 +${xz} · 灵石 +${ls} · 晶元 +${jing} · ${QUALITIES.find(q=>q.id===it.q).name}${it.name}`;
+  addLog(`打倒了 ${bossDef(st).name}，本境妖王不再现世；残页 ${shards} 枚、突破符 1 张。`,true);
   saveGame();
+}
+/* 战胜一位神明：继承其神位（覆盖前一位），全属性随之提升 */
+function godReward(){
+  const st=DG.stage, d=godDef(st);
+  S.god.stage=Math.max(S.god.stage,st+1);
+  S.god.rank=Math.max(S.god.rank,st+1);
+  S.god.title=d.title; S.god.active=true;
+  META.godBest=Math.max(META.godBest,S.god.rank); saveMeta();
+  const jing=600+st*400, ls=500+st*350, shards=6+st*3;
+  S.jing+=jing; S.lingshi+=ls; S.skillShards=(S.skillShards||0)+shards;
+  const it=genEquip(QUALITIES[Math.min(6,4+Math.floor(st/2))].id,EQUIP_TIERS.length-1); gainEquip(it);
+  const last=S.god.stage>=GOD_STAGES.length;
+  DG.rewardText=`继承了「${d.title}」神位！（一个存档只承一尊）<br>全属性 ×${(1+S.god.rank*0.15).toFixed(2)} · 气血 ×${(1+S.god.rank*0.1).toFixed(2)}<br>晶元 +${jing} · 灵石 +${ls} · 悟道残页 +${shards} · ${QUALITIES.find(q=>q.id===it.q).name}${it.name}`+
+    (last?'<br><b class="gold-t">诸神皆伏 · 最终神位已定，转世时额外 +3 天赋</b>':'');
+  addLog(`神界挑战告捷，继承了「${d.title}」之位。${last?'诸神尽伏，神位已定。':''}`,true);
+  saveGame();
+  $('cult').innerHTML=charSVG({sect:S.sect,gender:S.gender,realm:S.realm,god:S.god.rank});
 }
 function spawnMonster(){
   const w=DG.w,h=DG.h, side=ri(0,3);
@@ -1840,15 +2077,16 @@ function spawnMonster(){
   const pool=(DG.ds&&DG.ds.mobs)||MOB_TYPES.map(x=>x.id);
   const kid=pool[(DG.wave+DG.spawned+ri(0,pool.length-1))%pool.length];
   const t=MOB_TYPES.find(x=>x.id===kid)||MOB_TYPES[0];
-  const hp=Math.round((20+DG.wave*7)*(1+S.realm*0.22)*t.hp);
-  DG.monsters.push({ x,y,hp,maxhp:hp,r:16+Math.min(8,DG.wave*0.4),
-    spd:(34+DG.wave*2.2)*t.spd, dmg:(4+DG.wave*0.7)*t.dmg,
+  /* V1.8 小怪全面降密度、降数值：数量少一半，气血/伤害增长放缓 */
+  const hp=Math.round((14+DG.wave*3.2)*(1+S.realm*0.45)*t.hp);
+  DG.monsters.push({ x,y,hp,maxhp:hp,r:16+Math.min(6,DG.wave*0.28),
+    spd:(32+Math.min(28,DG.wave*1.1))*t.spd, dmg:(3+DG.wave*0.5)*t.dmg*(1+S.realm*0.9),
     color:MCOLORS[(DG.wave+DG.spawned)%MCOLORS.length], kind:t.id, mobName:t.name, cd:0,
     skCd:rnd(0.9,2.6), wind:0, wx:0, wy:0 });
   DG.spawned++;
 }
 function dgAutoAttack(){
-  let list = DG.mode==='boss'?(DG.boss&&DG.boss.hp>0?[DG.boss]:[]):DG.monsters;
+  let list = DG.mode!=='wave'?(DG.boss&&DG.boss.hp>0?[DG.boss]:[]):DG.monsters;
   if(!list.length) return;
   let t=null,td=1e9;
   list.forEach(m=>{ const d=Math.hypot(m.x-DG.px,m.y-DG.py); if(d<td){ td=d; t=m; } });
@@ -1874,7 +2112,7 @@ function dgUpdate(dt){
     const sp=(168+speedBonus()*140)*(DG.slow>0?0.62:1)*dt;
     DG.px=clamp(DG.px+dx*sp,28,DG.w-28); DG.py=clamp(DG.py+dy*sp,34,DG.h-28); }
   /* 出怪 */
-  if(DG.mode==='wave'&&DG.spawned<DG.quota){ DG.spawnT+=dt; if(DG.spawnT>0.62){ DG.spawnT=0; spawnMonster(); } }
+  if(DG.mode==='wave'&&DG.spawned<DG.quota){ DG.spawnT+=dt; if(DG.spawnT>0.95){ DG.spawnT=0; spawnMonster(); } }
   /* 玩家境界技能 + 自动法术 */
   updatePlayerSkills(dt);
   DG.atkT+=dt; if(DG.atkT>0.40){ DG.atkT=0; dgAutoAttack(); }
@@ -1882,10 +2120,10 @@ function dgUpdate(dt){
   DG.shots=DG.shots.filter(s=>s.life>0);
   /* 怪物招式 / 妖王术 */
   updateMobSkills(dt);
-  if(DG.mode==='boss') updateBossSkill(dt);
+  if(DG.mode!=='wave') updateBossSkill(dt);
   updateMobShots(dt);
   /* 怪物逼近 */
-  const mobs=DG.mode==='boss'?(DG.boss&&DG.boss.hp>0?[DG.boss]:[]):DG.monsters;
+  const mobs=DG.mode!=='wave'?(DG.boss&&DG.boss.hp>0?[DG.boss]:[]):DG.monsters;
   mobs.forEach(m=>{
     const a=Math.atan2(DG.py-m.y,DG.px-m.x);
     const dash=m.wind>0&&mobSkill(m.kind).type==='dash'?0.35:1;
@@ -1902,7 +2140,7 @@ function dgUpdate(dt){
       if(Math.hypot(s.x-m.x,s.y-m.y)<m.r+9){
         m.hp-=s.dmg; s.life=0; dgFx(m.x,m.y-m.r,'-'+s.dmg,realm().color);
         fxBurst(s.x,s.y,realm().color,11,1);
-        if(m.hp<=0){ dgFx(m.x,m.y,'✦','#ffe9a8'); fxBurst(m.x,m.y,'#ffe9a8',20,1.35); if(DG.mode==='boss'){ DG.boss.hp=0; } }
+        if(m.hp<=0){ dgFx(m.x,m.y,'✦','#ffe9a8'); fxBurst(m.x,m.y,'#ffe9a8',20,1.35); if(DG.mode!=='wave'){ DG.boss.hp=0; } }
         break; }
     }
   });
@@ -1911,7 +2149,7 @@ function dgUpdate(dt){
   DG.fx.forEach(f=>{ f.y-=32*dt; f.life-=dt; }); DG.fx=DG.fx.filter(f=>f.life>0);
   updateDgHud();
   if(DG.hp<=0){ dgOverLose(); return; }
-  if(DG.mode==='boss'){ if(DG.boss.hp<=0) dgOverWin(); }
+  if(DG.mode!=='wave'){ if(DG.boss.hp<=0) dgOverWin(); }
   else if(DG.spawned>=DG.quota && DG.monsters.length===0) dgOverWin();
 }
 function dgFx(x,y,t,c,big){ DG.fx.push({x,y,t,c,life:0.8,max:0.8,big:!!big}); }
@@ -1947,7 +2185,7 @@ function dgDraw(){
   /* 玩家脚下的光圈 */
   c.fillStyle=realm().color+'22'; c.beginPath(); c.arc(DG.px,DG.py+8,34,0,7); c.fill();
   c.strokeStyle=realm().color+'66'; c.lineWidth=1.5; c.beginPath(); c.arc(DG.px,DG.py+8,34,0,7); c.stroke();
-  const mobs=DG.mode==='boss'?(DG.boss&&DG.boss.hp>0?[DG.boss]:[]):DG.monsters;
+  const mobs=DG.mode!=='wave'?(DG.boss&&DG.boss.hp>0?[DG.boss]:[]):DG.monsters;
   mobs.forEach(m=>drawMonster(c,m));
   /* 玩家 */
   if(DG.img.complete&&DG.img.naturalWidth){ const hh=132,ww=hh*400/560; c.drawImage(DG.img,DG.px-ww/2,DG.py-hh+24,ww,hh); }
@@ -1958,7 +2196,7 @@ function dgDraw(){
   drawSparks(c);
   drawFloatText(c);
   /* BOSS 血条 */
-  if(DG.mode==='boss'&&DG.boss){ const bw=Math.min(420,w-60),bx=(w-bw)/2;
+  if(DG.mode!=='wave'&&DG.boss){ const bw=Math.min(420,w-60),bx=(w-bw)/2;
     c.fillStyle='rgba(0,0,0,.55)'; c.fillRect(bx,20,bw,13);
     c.fillStyle='#ff6f8f'; c.fillRect(bx,20,bw*clamp(DG.boss.hp/DG.boss.maxhp,0,1),13);
     c.strokeStyle='rgba(255,255,255,.35)'; c.strokeRect(bx,20,bw,13);
@@ -1992,7 +2230,7 @@ function hurtPlayer(d,c){
   fxBurst(DG.px,DG.py-24,c||'#ff8095',7,.8);
 }
 function skillTargets(){
-  return DG.mode==='boss'?(DG.boss&&DG.boss.hp>0?[DG.boss]:[]):DG.monsters.filter(m=>m.hp>0);
+  return DG.mode!=='wave'?(DG.boss&&DG.boss.hp>0?[DG.boss]:[]):DG.monsters.filter(m=>m.hp>0);
 }
 function skillHit(m,d,c,i){
   if(m.hp<=0) return;
@@ -2000,7 +2238,7 @@ function skillHit(m,d,c,i){
   const real=Math.max(1,Math.round(d*f));
   m.hp-=real; dgFx(m.x,m.y-m.r,'-'+real,c);
   fxBurst(m.x,m.y,c,12,1.1);
-  if(m.hp<=0){ dgFx(m.x,m.y,'✦','#ffe9a8'); fxBurst(m.x,m.y,'#ffe9a8',20,1.4); if(DG.mode==='boss') DG.boss.hp=0; }
+  if(m.hp<=0){ dgFx(m.x,m.y,'✦','#ffe9a8'); fxBurst(m.x,m.y,'#ffe9a8',20,1.4); if(DG.mode!=='wave') DG.boss.hp=0; }
 }
 /* ---------- 玩家：突破习得的境界技能 ---------- */
 function castPlayerSkill(i,targets){
@@ -2047,7 +2285,7 @@ function mobSkillRaw(m){
 }
 function updateMobSkills(dt){
   DG.skillBudget=Math.max(0,(DG.skillBudget||0)-dt);
-  if(DG.mode==='boss') return; /* 妖王的预警由 updateBossSkill 统一推进，避免双倍计时 */
+  if(DG.mode!=='wave') return; /* 妖王的预警由 updateBossSkill 统一推进，避免双倍计时 */
   DG.monsters.forEach(m=>{
     if(m.hp<=0) return;
     m.skCd=Math.max(0,(m.skCd||0)-dt);
@@ -2303,7 +2541,7 @@ function showEvent(ev){
   m.body.innerHTML=`<div class="event-text">${ev.t}</div><div style="margin-top:16px">`+
     ev.c.map((c,i)=>`<button class="choice" data-c="${i}"><span class="idx">${'ABC'[i]}.</span>${c.s}</button>`).join('')+`</div>`;
   m.body.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
-    const c=ev.c[Number(b.dataset.c)]; give(c.e);
+    const c=ev.c[Number(b.dataset.c)]; give(c.e); sfx(c.ok?'event':'fail');
     addLog(`奇遇「${ev.t.slice(0,10)}…」选${c.ok?'对':'错'}：${effectText(c.e)}`,c.ok);
     saveGame(); updateGame();
     m.body.innerHTML=`<div class="event-text" style="font-size:14px">${ev.t}</div>
@@ -2330,6 +2568,7 @@ function createNew(){
   const spent=Object.values(createState.talents).reduce((a,b)=>a+b,0);
   META.talentPoints=Math.max(0,META.talentPoints-spent); saveMeta();
   addLog(`${nick} 进了${sect().name}，练气一层。`,true);
+  if(META.lastGodTitle) addLog(`上一世你成为了「${META.lastGodTitle}」，这一世多添 ${META.lastGodBonus} 点天赋。`,true);
   startGame(); toast(`${sect().name}的${nick}，进山了`);
 }
 function init(){
