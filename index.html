@@ -259,8 +259,10 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
 .dg-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 #arenaCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .dg-center-tip{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:11px;color:#4d6b7c;letter-spacing:2px;pointer-events:none;text-align:center;font-family:var(--serif);background:rgba(255,253,247,.7);padding:4px 12px;border-radius:9px}
-.joy{position:absolute;left:22px;bottom:26px;width:118px;height:118px;border-radius:50%;
-  border:2px solid rgba(77,148,205,.45);background:rgba(255,253,247,.55);display:none;z-index:5;touch-action:none}
+.joy{position:absolute;left:0;top:0;width:118px;height:118px;border-radius:50%;transform:translate(-50%,-50%);
+  border:2px solid rgba(77,148,205,.45);background:rgba(255,253,247,.58);display:none;z-index:5;touch-action:none;pointer-events:none;
+  box-shadow:0 0 0 6px rgba(143,216,255,.16)}
+.joy.on{display:block}
 .joy .knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#fff,#9fd0e8);border:2px solid rgba(255,255,255,.8);box-shadow:0 3px 10px rgba(70,110,140,.3)}
 .dg-overlay{position:absolute;inset:0;z-index:8;background:rgba(255,253,247,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
@@ -349,7 +351,6 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
   .right-rail{position:absolute;right:8px;bottom:170px;width:90px;gap:6px}
   .big-btn{padding:8px 4px}.big-btn .ic svg.ico{width:19px;height:19px}.big-btn b{font-size:11px}
   .break-btn{font-size:10px;padding:7px;letter-spacing:1px}
-  .joy{display:block}
   .grid2{grid-template-columns:1fr}.modal-body{padding:12px}
   .creator{left:12px;top:12px}.creator .name{font-size:12px}
   .shop-shelf{grid-template-columns:repeat(2,1fr);gap:8px;width:96%}
@@ -767,30 +768,33 @@ const SECTS = [
     robe:'#ffd9e6', robe2:'#e0789f', trim:'#ff9ec4', hair:'#e8ecff', skin:'#ffe4d2', aura:'#ff9ed8', weapon:'fan', atk:1.08, hp:1.05, cult:1.22 },
 ];
 
-/* 境界：十重大境。练气十层，其后前期/中期/后期，成神凝神一层 */
+/* 境界：十一重大境，每境十层（一层→十层）；结丹在筑基之后、金丹之前 */
+const REALM_LAYERS = ['一层','二层','三层','四层','五层','六层','七层','八层','九层','十层'];
+function realmLayers(){ return REALM_LAYERS.slice(); }
 const REALMS = [
-  { id:'lianqi',   name:'练气期', layers:['一层','二层','三层','四层','五层','六层','七层','八层','九层','十层'], need:10,  clear:3, color:'#79e6c0', desc:'引气入体，凡胎初蜕' },
-  { id:'zhuji',    name:'筑基期', layers:['前期','中期','后期'], need:50,  clear:5, color:'#6aa9ff', desc:'筑下道基，可造聚灵阵' },
-  { id:'yuanying', name:'元婴期', layers:['前期','中期','后期'], need:80,  clear:5, color:'#bb8cff', desc:'元婴出窍，寿元大增' },
-  { id:'jindan',   name:'金丹期', layers:['前期','中期','后期'], need:110, clear:6, color:'#ffd36e', desc:'一粒金丹吞入腹，始知我命不由天' },
-  { id:'fanxu',    name:'返虚期', layers:['前期','中期','后期'], need:150, clear:6, color:'#7fd4ff', desc:'炼神返虚，形神俱妙' },
-  { id:'dacheng',  name:'大成期', layers:['前期','中期','后期'], need:200, clear:7, color:'#ffb36e', desc:'道法大成，举手投足皆天威' },
-  { id:'huashen',  name:'化神期', layers:['前期','中期','后期'], need:250, clear:7, color:'#ff9e6e', desc:'神游太虚，一念千里' },
-  { id:'heti',     name:'合体期', layers:['前期','中期','后期'], need:300, clear:8, color:'#ff8f7a', desc:'神形合一，与道相合' },
-  { id:'banshen',  name:'半神',   layers:['前期','中期','后期'], need:340, clear:8, color:'#ff6f8f', desc:'半步神明，只差一线' },
-  { id:'chengshen',name:'成神',   layers:['凝神'], need:360, clear:9, color:'#ff8bc8', desc:'功德圆满，神位可期' },
+  { id:'lianqi',   name:'练气期', layers:realmLayers(), need:10,  clear:3,  color:'#79e6c0', desc:'引气入体，凡胎初蜕' },
+  { id:'zhuji',    name:'筑基期', layers:realmLayers(), need:16,  clear:5,  color:'#6aa9ff', desc:'筑下道基，可造聚灵阵' },
+  { id:'jiedan',   name:'结丹期', layers:realmLayers(), need:24,  clear:6,  color:'#ff9f4a', desc:'丹田凝丹，丹火自生' },
+  { id:'jindan',   name:'金丹期', layers:realmLayers(), need:36,  clear:6,  color:'#ffd36e', desc:'一粒金丹吞入腹，始知我命不由天' },
+  { id:'yuanying', name:'元婴期', layers:realmLayers(), need:48,  clear:7,  color:'#bb8cff', desc:'元婴出窍，寿元大增' },
+  { id:'fanxu',    name:'返虚期', layers:realmLayers(), need:64,  clear:7,  color:'#7fd4ff', desc:'炼神返虚，形神俱妙' },
+  { id:'dacheng',  name:'大成期', layers:realmLayers(), need:80,  clear:8,  color:'#ffb36e', desc:'道法大成，举手投足皆天威' },
+  { id:'huashen',  name:'化神期', layers:realmLayers(), need:96,  clear:8,  color:'#ff9e6e', desc:'神游太虚，一念千里' },
+  { id:'heti',     name:'合体期', layers:realmLayers(), need:112, clear:9,  color:'#ff8f7a', desc:'神形合一，与道相合' },
+  { id:'banshen',  name:'半神',   layers:realmLayers(), need:128, clear:9,  color:'#ff6f8f', desc:'半步神明，只差一线' },
+  { id:'chengshen',name:'成神',   layers:realmLayers(), need:144, clear:10, color:'#ff8bc8', desc:'功德圆满，神位可期' },
 ];
 /* ============ V1.8 神界：成神之后接着打，逐位挑战诸神 ============
    一个存档同时只能有一个神位：每胜一位便「继承」其位，覆盖前一位；
    打到最后一位便以最终神位结算，转生时据此给额外天赋点。 */
 const GOD_NAMES = ['修罗神','雷狱神','焚天神','青帝','昊天神','至高神'];
 const GOD_STAGES = [
-  { name:'修罗神 · 罗睺', title:'修罗神', hp:180000,  atk:1100,  spd:60, skill:'血海修罗斩', c:'#ff5f6f',  desc:'血海翻涌，修罗持刃而立' },
-  { name:'雷狱神 · 九霄', title:'雷狱神', hp:260000,  atk:1550, spd:63, skill:'九霄雷狱',   c:'#a6b6ff', desc:'雷池万丈，一念成狱' },
-  { name:'焚天神 · 祝融', title:'焚天神', hp:380000,  atk:2100, spd:66, skill:'焚天烈焰',   c:'#ff9a5e', desc:'天火不熄，焚尽八荒' },
-  { name:'青帝 · 太昊',   title:'青帝',   hp:550000,  atk:2850, spd:69, skill:'青木长生',   c:'#8fe0a8', desc:'万木朝宗，生机即杀机' },
-  { name:'昊天神 · 玄穹', title:'昊天神', hp:780000,  atk:3850, spd:72, skill:'昊天镜光',   c:'#ffe08a', desc:'昊天罔极，镜光照见因果' },
-  { name:'至高神 · 道祖', title:'至高神', hp:1100000, atk:5200, spd:76, skill:'大道无极',   c:'#ff8bc8', desc:'诸神之巅，大道尽头' },
+  { name:'修罗神 · 罗睺', title:'修罗神', hp:240000,  atk:1265,  spd:60, skill:'血海修罗斩', c:'#ff5f6f',  desc:'血海翻涌，修罗持刃而立' },
+  { name:'雷狱神 · 九霄', title:'雷狱神', hp:346000,  atk:1780, spd:63, skill:'九霄雷狱',   c:'#a6b6ff', desc:'雷池万丈，一念成狱' },
+  { name:'焚天神 · 祝融', title:'焚天神', hp:505000,  atk:2415, spd:66, skill:'焚天烈焰',   c:'#ff9a5e', desc:'天火不熄，焚尽八荒' },
+  { name:'青帝 · 太昊',   title:'青帝',   hp:732000,  atk:3278, spd:69, skill:'青木长生',   c:'#8fe0a8', desc:'万木朝宗，生机即杀机' },
+  { name:'昊天神 · 玄穹', title:'昊天神', hp:1037000, atk:4428, spd:72, skill:'昊天镜光',   c:'#ffe08a', desc:'昊天罔极，镜光照见因果' },
+  { name:'至高神 · 道祖', title:'至高神', hp:1463000, atk:5980, spd:76, skill:'大道无极',   c:'#ff8bc8', desc:'诸神之巅，大道尽头' },
 ];
 function godDef(i){
   const s=GOD_STAGES[clamp(i|0,0,GOD_STAGES.length-1)];
@@ -836,23 +840,25 @@ function equipSum(stat){
     (it.subs||[]).forEach(x=>{ if(x.stat===stat) v+=x.val; });
   }); return v;
 }
-/* 装备按境界分十阶：每阶名称、图标纹饰、数值系数、副属性条数都不同 */
+/* 装备按境界分十一阶：每阶名称、图标纹饰、数值系数、副属性条数都不同（结丹阶「丹霞」插在灵纹与玄霜之间） */
 const EQUIP_TIERS = [
   { name:'凡铁', c:'#9fb1c0', trim:'#d9e2ef', mul:1.00,  subs:0, mark:0 },
-  { name:'灵纹', c:'#63c79a', trim:'#a8ebc9', mul:1.50,  subs:1, mark:1 },
-  { name:'玄霜', c:'#6aa9ff', trim:'#b9d6ff', mul:2.20,  subs:1, mark:2 },
-  { name:'紫霄', c:'#bb8cff', trim:'#ddc4ff', mul:3.20,  subs:2, mark:3 },
-  { name:'金曜', c:'#ffd36e', trim:'#fff0bb', mul:4.60,  subs:2, mark:4 },
-  { name:'赤阳', c:'#ff7a6f', trim:'#ffc0b4', mul:6.60,  subs:3, mark:5 },
-  { name:'鸿蒙', c:'#ff8bc8', trim:'#ffd0e8', mul:9.40,  subs:3, mark:6 },
-  { name:'太虚', c:'#8fe8e0', trim:'#d6fffb', mul:13.40, subs:3, mark:7 },
-  { name:'混元', c:'#c9a8ff', trim:'#efe0ff', mul:19.10, subs:4, mark:8 },
-  { name:'道祖', c:'#ffe08a', trim:'#fff7d4', mul:27.20, subs:4, mark:9 },
+  { name:'灵纹', c:'#63c79a', trim:'#a8ebc9', mul:1.45,  subs:1, mark:1 },
+  { name:'丹霞', c:'#ff9f4a', trim:'#ffd2a8', mul:2.00,  subs:1, mark:2 },
+  { name:'玄霜', c:'#6aa9ff', trim:'#b9d6ff', mul:2.75,  subs:2, mark:3 },
+  { name:'紫霄', c:'#bb8cff', trim:'#ddc4ff', mul:3.80,  subs:2, mark:4 },
+  { name:'金曜', c:'#ffd36e', trim:'#fff0bb', mul:5.20,  subs:2, mark:5 },
+  { name:'赤阳', c:'#ff7a6f', trim:'#ffc0b4', mul:7.10,  subs:3, mark:6 },
+  { name:'鸿蒙', c:'#ff8bc8', trim:'#ffd0e8', mul:9.70,  subs:3, mark:7 },
+  { name:'太虚', c:'#8fe8e0', trim:'#d6fffb', mul:13.30, subs:3, mark:8 },
+  { name:'混元', c:'#c9a8ff', trim:'#efe0ff', mul:18.10, subs:4, mark:9 },
+  { name:'道祖', c:'#ffe08a', trim:'#fff7d4', mul:24.60, subs:4, mark:10 },
 ];
 /* 每阶 × 每槽一个专属名称 */
 const EQUIP_NAMES = [
   { weapon:'青锋剑',   robe:'粗布道袍', jade:'养灵玉',   boots:'踏云靴', hairpin:'灵木簪', charm:'辟邪符' },
   { weapon:'流光刃',   robe:'云纹道袍', jade:'聚元佩',   boots:'流光履', hairpin:'凝神钗', charm:'护心镜' },
+  { weapon:'丹霞剑',   robe:'丹纹道袍', jade:'凝丹佩',   boots:'赤霞履', hairpin:'丹珠簪', charm:'火纹符' },
   { weapon:'玄霜剑',   robe:'星辉法衣', jade:'清心环',   boots:'逐风鞋', hairpin:'青玉冠', charm:'镇魂铃' },
   { weapon:'紫霄雷剑', robe:'玄鳞甲',   jade:'紫府玉',   boots:'玄木屐', hairpin:'星月簪', charm:'雷符印' },
   { weapon:'金曜斩',   robe:'雷云氅',   jade:'龙纹璧',   boots:'雷行靴', hairpin:'雷纹冠', charm:'舍利珠' },
@@ -862,12 +868,13 @@ const EQUIP_NAMES = [
   { weapon:'混元诛仙', robe:'混沌道袍', jade:'混元珠',   boots:'无极靴', hairpin:'鸿钧簪', charm:'盘古幡' },
   { weapon:'道祖之刃', robe:'大道袈衣', jade:'道果珮',   boots:'踏天靴', hairpin:'道祖冠', charm:'开天符' },
 ];
-/* 每境专属秘境：名称、怪物池、灵纹色、出怪配额加成 */
+/* 每境专属秘境：名称、怪物池、灵纹色、出怪配额加成（结丹「凝丹灵谷」插在筑基与金丹之间） */
 const DUNGEON_STAGES = [
   { name:'青石竹径', bg:'dungeon', mobs:['monkey','snake','wolf'],     tint:'#79e6c0', quota:0,  desc:'竹林深处，灵猴、青蛇与青狼出没' },
   { name:'赤炎熔洞', bg:'dungeon', mobs:['wolf','golem','monkey'],     tint:'#ff9a5e', quota:1,  desc:'地火不熄，青狼逐影' },
-  { name:'幽冥古道', bg:'dungeon', mobs:['ghost','snake','fox'],       tint:'#bb8cff', quota:1,  desc:'阴风阵阵，幽魂噬魂' },
+  { name:'凝丹灵谷', bg:'dungeon', mobs:['fox','snake','golem'],       tint:'#ff8c42', quota:1,  desc:'丹霞漫谷，灵狐衔火、石傀守炉' },
   { name:'金丹秘府', bg:'dungeon', mobs:['golem','fox','wolf'],        tint:'#ffd36e', quota:2,  desc:'丹气凝霞，石傀守府' },
+  { name:'幽冥古道', bg:'dungeon', mobs:['ghost','snake','fox'],       tint:'#bb8cff', quota:2,  desc:'阴风阵阵，幽魂噬魂' },
   { name:'虚空裂隙', bg:'dungeon', mobs:['ghost','fox','golem'],       tint:'#7fd4ff', quota:2,  desc:'虚空生雾，狐火幽明' },
   { name:'大成天梯', bg:'dungeon', mobs:['wolf','monkey','golem'],     tint:'#ffb36e', quota:3,  desc:'天阶万丈，诸妖拦路' },
   { name:'化神云海', bg:'dungeon', mobs:['fox','ghost','snake'],       tint:'#ff9e6e', quota:3,  desc:'云海无涯，神识难及' },
@@ -909,19 +916,21 @@ const ARRAY_BUILD = { lingcao:30, xuantie:24, yaodan:8, lingshi:300 };
 function arrayUpgradeCost(lv){ return { zhencai: 6 + lv*5, xuantie: 12 + lv*9, lingshi: 220 + lv*260 }; }
 
 /* ============ 妖王：每个境界一位，一生只可讨伐一次 ============
-   基准：练气十层着好装可轻松过，十层裸装打得费劲，五层前难过。
+   十一境各一位（结丹期新添「凝丹火蟒」）。
+   基准：本境十层着好装可轻松过，十层裸装打得费劲，半程前难过。
    未突破到对应境界不解锁；打过之后本境界的妖王不再出现。 */
 const BOSS_STAGES = [
-  { name:'黑风妖王', hp:4200,   atk:15,  spd:33, skill:'风刃', c:'#ff6f8f' },
-  { name:'赤炎魔君', hp:6800,   atk:24,  spd:36, skill:'赤炎', c:'#ff9a5e' },
-  { name:'九幽鬼将', hp:11000,  atk:38,  spd:39, skill:'幽冥', c:'#bb8cff' },
-  { name:'金光丹皇', hp:18000,  atk:61,  spd:42, skill:'金丹', c:'#ffd36e' },
-  { name:'虚空螭吻', hp:29000,  atk:98,  spd:45, skill:'虚空', c:'#7fd4ff' },
-  { name:'大乘天魔', hp:47000,  atk:157, spd:48, skill:'天魔', c:'#ffb36e' },
-  { name:'玄冰蛟龙', hp:76000,  atk:251, spd:51, skill:'玄冰', c:'#7fe0ff' },
-  { name:'血海修罗', hp:122000, atk:402, spd:54, skill:'血海', c:'#ff5f6f' },
-  { name:'天劫傀儡', hp:196000, atk:643, spd:57, skill:'天劫', c:'#ffe08a' },
-  { name:'混沌魔尊', hp:315000, atk:1029,spd:60, skill:'混沌', c:'#ff8bc8' },
+  { name:'黑风妖王', hp:4200,   atk:17,   spd:33, skill:'风刃', c:'#ff6f8f' },
+  { name:'赤炎魔君', hp:7400,   atk:30,   spd:36, skill:'赤炎', c:'#ff9a5e' },
+  { name:'凝丹火蟒', hp:11800,  atk:50,   spd:39, skill:'丹焰', c:'#ff8c42' },
+  { name:'金光丹皇', hp:19300,  atk:83,   spd:42, skill:'金丹', c:'#ffd36e' },
+  { name:'九幽鬼将', hp:30600,  atk:137,  spd:45, skill:'幽冥', c:'#bb8cff' },
+  { name:'虚空螭吻', hp:47400,  atk:222,  spd:48, skill:'虚空', c:'#7fd4ff' },
+  { name:'大乘天魔', hp:71300,  atk:340,  spd:51, skill:'天魔', c:'#ffb36e' },
+  { name:'玄冰蛟龙', hp:110800, atk:520,  spd:54, skill:'玄冰', c:'#7fe0ff' },
+  { name:'血海修罗', hp:170600, atk:780,  spd:57, skill:'血海', c:'#ff5f6f' },
+  { name:'天劫傀儡', hp:259600, atk:1160, spd:60, skill:'天劫', c:'#ffe08a' },
+  { name:'混沌魔尊', hp:397000, atk:1750, spd:63, skill:'混沌', c:'#ff8bc8' },
 ];
 function bossDef(stage){
   const i=clamp(stage|0,0,BOSS_STAGES.length-1), s=BOSS_STAGES[i];
@@ -994,7 +1003,7 @@ function loadMeta(){ try{ const o=JSON.parse(localStorage.getItem(META_KEY)||'nu
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
 function freshSave(nick,sect,gender,talents){
   return {
-    v:1, nick, sect, gender, created:Date.now(),
+    v:2, nick, sect, gender, created:Date.now(),
     realm:0, layer:0, prog:0, totalClicks:0,
     lingshi:140, jing:0, items:0, tongbi:30, shopStock:[], shopRolls:0,
     mats:{ lingcao:0, xuantie:12, lingdan:0, zhencai:0, yaodan:0 },
@@ -1011,6 +1020,20 @@ function freshSave(nick,sect,gender,talents){
 function saveGame(){ if(!S) return false; try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); return true; }catch(e){ return false; } }
 function loadGame(){
   try{ const o=JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if(!o||!o.nick) return null;
+    /* V1.9：旧档（十境、非练气境三层）迁移到十一境 × 十层 */
+    const upgraded=(o.v||1)<2;
+    if(upgraded){
+      const OLD2NEW=[0,1,4,3,5,6,7,8,9,10];   // 旧：练气 筑基 元婴 金丹 返虚… → 新：练气 筑基 结丹 金丹 元婴 返虚…
+      o.realm=OLD2NEW[clamp(o.realm|0,0,9)];
+      o.bossCleared=(Array.isArray(o.bossCleared)?o.bossCleared:[]).map(x=>OLD2NEW[clamp(x|0,0,9)]).filter((x,i,a)=>a.indexOf(x)===i);
+      if(Array.isArray(o.skillLv)) o.skillLv=[o.skillLv[0]||0,0].concat(o.skillLv.slice(1));
+      const fixTier=t=>{ t=clamp(t|0,0,9); return t<2?t:t+1; };   // 旧阶位 灵纹后插了丹霞阶
+      const fixItem=it=>{ if(!it) return; it.tier=fixTier(it.tier); it.name=equipName(it.slot,it.tier); };
+      if(o.equip) Object.keys(o.equip).forEach(k=>fixItem(o.equip[k]));
+      if(Array.isArray(o.inv)) o.inv.forEach(fixItem);
+      if(o.realm===REALMS.length-1) o.finished=true;
+      o.v=2;
+    }
     S=Object.assign(freshSave(o.nick,o.sect,o.gender),o);
     S.mats=Object.assign({lingcao:0,xuantie:0,lingdan:0,zhencai:0,yaodan:0},o.mats||{});
     S.talents=Object.assign({atk:0,cult:0,jing:0,hp:0},o.talents||{});
@@ -1032,6 +1055,7 @@ function loadGame(){
     S.bossCleared=Array.isArray(o.bossCleared)?o.bossCleared:[];
     S.skillShards=o.skillShards||0;
     S.skillLv=SKILL_SLOTS.map((_,i)=>Array.isArray(o.skillLv)?(o.skillLv[i]||0):0);
+    if(upgraded) saveGame();
     return S;
   }catch(e){ return null; }
 }
@@ -1048,32 +1072,38 @@ function sect(){ return SECTS.find(s=>s.id===S.sect)||SECTS[0]; }
 function realm(){ return REALMS[Math.min(S.realm,REALMS.length-1)]; }
 function realmName(){ return realm().name+' · '+realm().layers[Math.min(S.layer,realm().layers.length-1)]; }
 function isMax(){ return S.realm>=REALMS.length-1 && S.layer>=realm().layers.length-1; }
+/* V1.9：每境十层后，小层突破只耗修为（练气）或少量晶元；
+   跨大境界（本境十层→下一境一层）才需要 1 张突破符。 */
 function breakCost(){
-  const r=S.realm;
-  return { item:1, jing: r===0?0:(r*14 + S.layer*5) };
+  const r=S.realm, R=realm(), major=S.layer>=R.layers.length-1;
+  let jing;
+  if(r===0) jing = major ? 15 : 0;
+  else jing = major ? (30 + r*14) : (3 + r*2 + S.layer);
+  return { item: major?1:0, jing, major };
 }
 function canBreak(){
-  if(S.finished||isMax()) return false;
+  if(isMax()) return false;
   if(S.prog < realm().need) return false;
   const c=breakCost(); return S.items>=c.item && S.jing>=c.jing;
 }
-/* ---------- V1.8 修为本位 ----------
- * 每一小层按所在大境界给固定成长，跨大境界时「累计不清零」；
- * 从练气十层进筑基前期不再倒扣攻击（旧式 r*8 + l*2 会 -10）。
- * 练气每层 +3 攻 / +14 气血，往后每境按 1.78 / 1.62 倍递增，
- * 因此修为突破才是主要数值来源，装备只是补益。 */
-const REALM_ATK_GROW=1.78, REALM_HP_GROW=1.62;
-function layerAtkGain(r){ return Math.round(3*Math.pow(REALM_ATK_GROW,clamp(r,0,REALMS.length-1))); }
-function layerHpGain(r){ return Math.round(14*Math.pow(REALM_HP_GROW,clamp(r,0,REALMS.length-1))); }
+/* ---------- V1.9 修为本位（十一境 × 十层）----------
+ * 每境十层，每小层都有固定成长，跨大境界累计不清零；
+ * 进入新大境的第一层即按新境增益计入（不再「跨境第一层零成长」）。
+ * 练气每层 +3 攻 / +14 气血；其后每境增益逐步抬升，十一境满层累计攻 +3415、血 +9580，
+ * 装备退居补益。 */
+const REALM_ATK_GAIN=[3,3,4,6,9,14,22,34,52,78,115];
+const REALM_HP_GAIN =[14,12,16,22,32,46,68,100,148,210,290];
+function layerAtkGain(r){ return REALM_ATK_GAIN[clamp(r,0,REALMS.length-1)]; }
+function layerHpGain(r){ return REALM_HP_GAIN[clamp(r,0,REALMS.length-1)]; }
 function realmAtk(r,l){
   r=clamp(r,0,REALMS.length-1); let v=0;
   for(let i=0;i<r;i++) v+=REALMS[i].layers.length*layerAtkGain(i);
-  return v+clamp(l,0,REALMS[r].layers.length-1)*layerAtkGain(r);
+  return v+(clamp(l,0,REALMS[r].layers.length-1)+1)*layerAtkGain(r);
 }
 function realmHp(r,l){
   r=clamp(r,0,REALMS.length-1); let v=0;
   for(let i=0;i<r;i++) v+=REALMS[i].layers.length*layerHpGain(i);
-  return v+clamp(l,0,REALMS[r].layers.length-1)*layerHpGain(r);
+  return v+(clamp(l,0,REALMS[r].layers.length-1)+1)*layerHpGain(r);
 }
 function atkPower(r,l){
   r=r===undefined?S.realm:r; l=l===undefined?S.layer:l;
@@ -1166,29 +1196,31 @@ const MOB_SKILLS = {
 function mobSkill(kind){ return MOB_SKILLS[kind]||MOB_SKILLS.monkey; }
 
 /* ============ 境界技能：突破到对应境界自动习得 ============
-   练气期无技能；每一境一招，越后越强；对妖王有折损，不至于秒怪。 */
+   练气期无技能；其余十境各一招（结丹期新增「丹火环身」），越后越强；对妖王有折损，不至于秒怪。 */
 const SKILL_SLOTS = [
-  { realm:1, type:'slash',   cd:5.0,  mul:1.7,  r:180, bossMul:0.42, desc:'身前一片横扫，近身妖物皆伤' },
-  { realm:2, type:'volley',  cd:7.0,  mul:1.15, r:0,   bossMul:0.40, desc:'三道剑气循迹而去，可穿透' },
-  { realm:3, type:'thunder', cd:8.0,  mul:2.3,  r:100, bossMul:0.42, desc:'引雷落于妖群，范围轰击' },
-  { realm:4, type:'guard',   cd:12.0, mul:0,    r:0,   bossMul:0,    desc:'护体真气，回气血并短暂减伤' },
-  { realm:5, type:'sweep',   cd:14.0, mul:1.45, r:0,   bossMul:0.32, desc:'全屏劈砍，横扫场上所有妖物' },
-  { realm:6, type:'divine',  cd:18.0, mul:1.15, r:0,   bossMul:0.30, desc:'神罚二度降临，全屏连斩' },
-  { realm:7, type:'sweep',   cd:13.0, mul:1.70, r:0,   bossMul:0.30, desc:'太虚剑域，全屏再斩一重' },
-  { realm:8, type:'divine',  cd:16.0, mul:1.35, r:0,   bossMul:0.28, desc:'无极劫光，全屏连斩两度' },
-  { realm:9, type:'thunder', cd:9.0,  mul:3.00, r:130, bossMul:0.40, desc:'道祖终式，引天雷轰击一大片' },
+  { realm:1, type:'slash',   cd:5.0,  mul:1.70, r:180, bossMul:0.42, desc:'身前一片横扫，近身妖物皆伤' },
+  { realm:2, type:'slash',   cd:6.5,  mul:1.95, r:205, bossMul:0.40, desc:'丹火环身横扫，灼伤近身妖物' },
+  { realm:3, type:'volley',  cd:7.0,  mul:1.15, r:0,   bossMul:0.40, desc:'三道剑气循迹而去，可穿透' },
+  { realm:4, type:'thunder', cd:8.0,  mul:2.30, r:100, bossMul:0.42, desc:'引雷落于妖群，范围轰击' },
+  { realm:5, type:'guard',   cd:12.0, mul:0,    r:0,   bossMul:0,    desc:'护体真气，回气血并短暂减伤' },
+  { realm:6, type:'sweep',   cd:14.0, mul:1.45, r:0,   bossMul:0.32, desc:'全屏劈砍，横扫场上所有妖物' },
+  { realm:7, type:'divine',  cd:18.0, mul:1.15, r:0,   bossMul:0.30, desc:'神罚二度降临，全屏连斩' },
+  { realm:8, type:'sweep',   cd:13.0, mul:1.70, r:0,   bossMul:0.30, desc:'太虚剑域，全屏再斩一重' },
+  { realm:9, type:'divine',  cd:16.0, mul:1.35, r:0,   bossMul:0.28, desc:'无极劫光，全屏连斩两度' },
+  { realm:10,type:'thunder', cd:9.0,  mul:3.00, r:130, bossMul:0.40, desc:'道祖终式，引天雷轰击一大片' },
 ];
-/* 各门派专属招式名与配色：每突破一个大境界自悟一招 */
+/* 各门派专属招式名与配色：每突破一个大境界自悟一招（结丹期新招在 index 1） */
 const SKILL_NAMES = {
-  jian:['横砍','三道剑气','引雷诀','剑心护体','万剑归宗','天剑裁决','太虚剑域','无极剑劫','道祖一剑'],
-  mo:  ['血刃','三缕幽镰','血雷降','魔甲护体','血海席卷','魔神裁决','万魔噬天','无间血劫','魔祖灭世'],
-  dan: ['药杵横扫','三枚丹火','青木雷','百草护体','丹炉倾覆','药神审判','太虚丹霖','造化烘炉','道祖金丹'],
-  fu:  ['符笔横扫','三道雷符','九霄引雷','符甲护体','万符天罗','神符敕令','太虚符阵','天条雷网','道祖敕令'],
-  fo:  ['降魔杵','三道梵音','金刚雷','金身护体','佛光普照','如来神掌','太虚梵界','万佛朝宗','道祖拈花'],
-  yao: ['狐尾横扫','三簇狐火','青丘雷','妖灵护体','九尾天罗','妖神裁决','太虚狐影','万妖朝元','道祖狐鸣'],
+  jian:['横砍','丹霞剑焰','三道剑气','引雷诀','剑心护体','万剑归宗','天剑裁决','太虚剑域','无极剑劫','道祖一剑'],
+  mo:  ['血刃','丹血焚身','三缕幽镰','血雷降','魔甲护体','血海席卷','魔神裁决','万魔噬天','无间血劫','魔祖灭世'],
+  dan: ['药杵横扫','丹炉真火','三枚丹火','青木雷','百草护体','丹炉倾覆','药神审判','太虚丹霖','造化烘炉','道祖金丹'],
+  fu:  ['符笔横扫','丹符雷火','三道雷符','九霄引雷','符甲护体','万符天罗','神符敕令','太虚符阵','天条雷网','道祖敕令'],
+  fo:  ['降魔杵','舍利丹火','三道梵音','金刚雷','金身护体','佛光普照','如来神掌','太虚梵界','万佛朝宗','道祖拈花'],
+  yao: ['狐尾横扫','丹狐妖火','三簇狐火','青丘雷','妖灵护体','九尾天罗','妖神裁决','太虚狐影','万妖朝元','道祖狐鸣'],
 };
 function skillName(i){ return (SKILL_NAMES[S.sect]||SKILL_NAMES.jian)[i]||SKILL_NAMES.jian[i]; }
-function skillColor(i){ return ['#8fd8ff','#a6b6ff','#ffd36e','#8fe0b0','#ff9ed8','#fff0bb','#8fe8e0','#c9a8ff','#ffe08a'][i]||'#fff0bb'; }
+function skillColor(i){ return ['#8fd8ff','#ffb36e','#a6b6ff','#ffd36e','#8fe0b0','#ff9ed8','#fff0bb','#8fe8e0','#c9a8ff','#ffe08a'][i]||'#fff0bb'; }
+function skillInk(i){ return ['#2f86c9','#d9782e','#4f63c4','#c2912a','#2f9468','#c75a92','#b07f2a','#22948e','#7250c4','#bf8420'][i]||'#8a6f2a'; }
 function skillLevel(i){ return (S.skillLv&&S.skillLv[i])||0; }
 function skillMul(i){ return SKILL_SLOTS[i].mul*(1+skillLevel(i)*0.26); }
 function skillCd(i){ return Math.max(2.6, SKILL_SLOTS[i].cd*(1-skillLevel(i)*0.055)); }
@@ -1484,10 +1516,9 @@ function updateGame(){
   $('clock').textContent=`仙历 ${S.year} 年 · ${S.yearTick?Math.floor(S.yearTick/YEAR_MS*100):0}%`;
   $('timeLog').innerHTML=S.logs.slice(0,8).map(l=>`<div class="${l.hl?'hl':''}">· 仙历 ${l.y} 年：${l.t}</div>`).join('')||'<div>· 仙历 1 年：你于洞府中盘膝坐下，开始修行。</div>';
   const b=$('breakBtn'), c=breakCost();
-  if(S.finished){ b.textContent='已 成 神'; b.disabled=true; b.classList.remove('ready'); }
-  else if(isMax()&&S.prog>=R.need){ b.textContent='凝神成神'; b.disabled=false; b.classList.add('ready'); }
-  else if(canBreak()){ b.textContent=`突破 · 符 ${c.item} / 晶元 ${c.jing}`; b.disabled=false; b.classList.add('ready'); }
-  else { b.textContent=S.prog>=R.need?`需符${c.item}·晶元${c.jing}`:'修为未满'; b.disabled=true; b.classList.remove('ready'); }
+  if(isMax()){ b.textContent=S.finished?'入 神 界':'已 至 顶 境'; b.disabled=!S.finished; b.classList.add('ready'); }
+  else if(canBreak()){ b.textContent=c.major?`破境 · 符 ${c.item} / 晶元 ${c.jing}`:(c.jing?`突破 · 晶元 ${c.jing}`:'突破 · 水到渠成'); b.disabled=false; b.classList.add('ready'); }
+  else { b.textContent=S.prog>=R.need?(c.major?`需符${c.item}·晶元${c.jing}`:`需晶元${c.jing}`):'修为未满'; b.disabled=true; b.classList.remove('ready'); }
 }
 function initSparks(){
   const l=$('sparkLayer'); if(l.childElementCount) return;
@@ -1559,14 +1590,14 @@ function openSystem(id){
 function openSkills(){
   const m=openModal('道法 · 境界技能','',`<button class="btn ghost" id="skClose">关闭</button>`);
   const render=()=>{
-    let h=`<p class="muted" style="font-size:12px;line-height:1.9;margin:0 0 10px">练气期无技能；每突破一个大境界，自悟一招，战斗中自行施展。残页由妖王掉落，坊市货架也会刷出。升级只增幅本招，不会一下子把怪清空。</p>`;
+    let h=`<p class="muted" style="font-size:12px;line-height:1.9;margin:0 0 10px">练气期无技能；其余十境各悟一招（结丹期得「丹火环身」），战斗中自行施展。残页由妖王掉落，坊市货架也会刷出。升级只增幅本招，不会一下子把怪清空。</p>`;
     h+=`<div class="mini-card" style="margin-bottom:12px"><b>悟道残页 <span class="gold-t">${S.skillShards}</span> 枚</b>
       <p>当前境界：${realmName()}　·　已习得 ${unlockedSkills().length} / ${SKILL_SLOTS.length} 招</p></div>`;
     h+=SKILL_SLOTS.map((s,i)=>{
       const un=S.realm>=s.realm, lv=skillLevel(i), c=skillUpgradeCost(i);
-      return `<div class="skill-card ${un?'':'lock'}" style="border-color:${un?skillColor(i)+'99':'var(--line)'}">
-        <div class="sk-ico">${icon(['sword','clears','array','heart','boss','sun'][i],'',un?clamp(s.realm,0,6):0)}</div>
-        <div class="info"><b style="color:${un?skillColor(i):'var(--dim)'}">${skillName(i)} ${un?'· Lv.'+(lv+1):'· 未习得'}</b>
+      return `<div class="skill-card ${un?'':'lock'}" style="border-color:${un?skillInk(i)+'77':'var(--line)'}">
+        <div class="sk-ico">${icon(['sword','clears','array','heart','boss','sun'][i%6],'',un?clamp(s.realm,0,EQUIP_TIERS.length-1):0)}</div>
+        <div class="info"><b style="color:${un?skillInk(i):'var(--dim)'}">${skillName(i)} ${un?'· Lv.'+(lv+1):'· 未习得'}</b>
           <div class="stat-line">${un?skillDescText(i):'突破至 '+REALMS[s.realm].name+' 后自悟'}</div></div>
         ${un?(c===null?'<span class="muted" style="font-size:11px;white-space:nowrap">已圆满</span>':`<button class="btn sm" data-up="${i}" ${S.skillShards>=c?'':'disabled'}>升级 · ${c} 残页</button>`):''}</div>`;
     }).join('');
@@ -1768,7 +1799,7 @@ function arrayJing(){ if(!S.array.built) return 0; return 0.32*jingBonus(); }
 /* ---------- 境界图鉴 ---------- */
 function openCodex(){
   const m=openModal('境界 · 修行谱','',`<button class="btn ghost" id="cdClose">关闭</button>`);
-  let h=`<p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 12px">共 ${REALMS.length} 重大境：练气、筑基、元婴、金丹、返虚、大成、化神、合体、半神、成神。练气十层每层 10 次点击，筑基起每层 50→360 次。突破需「突破符」与晶元，突破符由本境秘境每 ${realm().clear} 关发放。</p>`;
+  let h=`<p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 12px">共 ${REALMS.length} 重大境：${REALMS.map(r=>r.name).join('、')}。每境十层（一层→十层）；练气每层 ${REALMS[0].need} 次点击，其后每层 ${REALMS[1].need}→${REALMS[REALMS.length-1].need} 修为。小层突破只需修为/少量晶元，<b>跨大境界突破才需 1 张突破符</b>（由本境秘境每 ${realm().clear} 关发放，妖王也掉）。</p>`;
   const st=statSnapshot(), g=breakGain();
   h+=`<div class="mini-card" style="margin-bottom:10px;border-color:var(--gold)"><b>道行 · 当前数值</b><p>
     攻击 <b class="blue-t">${st.atk}</b>　气血 <b class="blue-t">${st.hp}</b>　减伤 ${(st.def*100).toFixed(0)}%　身法 +${(st.speed*100).toFixed(0)}%<br>
@@ -1781,8 +1812,8 @@ function openCodex(){
     ${S.realm<REALMS.length-1?`下一境 ${REALMS[S.realm+1].name}每上一层：<b>攻击 +${Math.round(layerAtkGain(S.realm+1)*q)}</b>　<b>气血 +${Math.round(layerHpGain(S.realm+1)*qh)}</b><br>`:''}
     装备只作补益 · 晶元效率 ×${((1+(S.realm+1)*0.35)/(1+S.realm*0.35)).toFixed(2)}</p></div>`;
   h+=`<div class="sec-title" style="margin:12px 0 8px">境界自悟道法</div>`;
-  h+=`<div class="mini-card" style="margin-bottom:10px"><p>${SKILL_SLOTS.map((s,i)=>`${REALMS[s.realm].name}：<b style="color:${skillColor(i)}">${skillName(i)}</b>`).join('<br>')}</p></div>`;
-  h+=`<div class="sec-title" style="margin:12px 0 8px">十境秘境 · 妖王谱</div>`;
+  h+=`<div class="mini-card" style="margin-bottom:10px"><p>${SKILL_SLOTS.map((s,i)=>`${REALMS[s.realm].name}：<b style="color:${skillInk(i)}">${skillName(i)}</b>`).join('<br>')}</p></div>`;
+  h+=`<div class="sec-title" style="margin:12px 0 8px">${REALMS.length} 境秘境 · 妖王谱</div>`;
   h+=REALMS.map((r,i)=>{ const ds=DUNGEON_STAGES[i], bs=BOSS_STAGES[i];
     return `<div class="mini-card" style="margin-bottom:8px;border-color:${i===S.realm?r.color+'88':'var(--line)'}">
     <div style="display:flex;justify-content:space-between"><b style="color:${r.color}">${r.name}${i===S.realm?' · 当前':''}</b><span class="tag">${r.layers.length} 层 · ${r.need} 修为/层</span></div>
@@ -1796,11 +1827,16 @@ function openCodex(){
 /* ---------- 突破 / 成神 ---------- */
 function doBreak(){
   if(!S) return;
-  if(S.finished){ openGod(); return; }
-  if(isMax()&&S.realm===REALMS.length-1){ ascendPrompt(); return; }
-  if(!canBreak()){ toast('条件不足：需修为圆满、突破符与晶元',true); return; }
+  if(isMax()){ if(S.finished) openGod(); else toast('已至顶境',true); return; }
+  if(!canBreak()){
+    const c=breakCost(), R=realm();
+    if(S.prog<R.need) toast('修为未满',true);
+    else if(S.items<c.item) toast('突破符不足：跨大境界需 1 张突破符',true);
+    else toast(`晶元不足：还差 ${Math.max(0,Math.ceil(c.jing-S.jing))} 晶元`,true);
+    return;
+  }
   sfx('break');
-  const c=breakCost(), R=realm(), before=statSnapshot();
+  const c=breakCost(), R=realm(), before=statSnapshot(), wasFinished=S.finished;
   S.items-=c.item; S.jing-=c.jing; S.prog=0;
   if(S.layer<R.layers.length-1) S.layer++;
   else { S.realm=Math.min(S.realm+1,REALMS.length-1); S.layer=0; }
@@ -1811,14 +1847,15 @@ function doBreak(){
   const gainTxt=gains.join(' · ')||'道基稳固';
   addLog(`突破了，现在是 ${realmName()}。${gainTxt}`,true);
   if(gainTxt!=='道基稳固'&&CUR_SCREEN==='game') floatNum(gainTxt,'#2f8f7e');
-  const si=SKILL_SLOTS.findIndex(s=>s.realm===S.realm);
+  const si=SKILL_SLOTS.findIndex(s=>s.realm===S.realm&&S.layer===0&&c.major);
   if(si>=0){ addLog(`自悟一招「${skillName(si)}」，斗法中会自行施展。`,true); }
   if(S.realm===1&&S.layer===0) addLog('筑基了，可以摆聚灵阵，之后不用手点。',true);
-  if(S.realm===REALMS.length-1){ S.finished=true; addLog('成了神。接下来要么进神界，要么散了重来。',true); }
+  const justAscended = S.realm===REALMS.length-1 && !wasFinished;
+  if(justAscended){ S.finished=true; addLog('成了神。往后可在神界逐位挑战诸神，也可散去道果重来。',true); }
   $('cult').innerHTML=charSVG({sect:S.sect,gender:S.gender,realm:S.realm,god:S.god.rank});
   renderGame(); saveGame();
   toast(si>=0?`突破了 · ${realmName()}<br>数值 ${gainTxt} · 自悟「${skillName(si)}」`:`突破了 · ${realmName()}<br>数值 ${gainTxt}`);
-  if(S.finished) setTimeout(ascendPrompt,600);
+  if(justAscended) setTimeout(ascendPrompt,600);
 }
 function ascendPrompt(){
   const m=openModal('成了神，往哪走','',`<button class="btn ghost" id="asLater">稍后再定</button>`,true);
@@ -1918,7 +1955,10 @@ function onNewYear(){
 /* ===== 05_dungeon.js ===== */
 /* ============ 副本 / BOSS 战斗 ============ */
 let DG=null;
-const MCOLORS=['#7fe0a8','#8fb4ff','#c79bff','#ffcf7a','#ff8f9e','#7fe6e0'];
+const MCOLORS=['#7fe0a8','#8fb4ff','#c79bff','#ffcf7a','#ff8f7a','#7fe6e0'];
+/* 副本小怪随境界成长系数（与十一境玩家的攻击/气血曲线同步） */
+const MOB_HP_SCALE =[1,1.7,2.8,4.3,6.5,9.8,15,23,34,50,72];
+const MOB_DMG_SCALE=[1,2,2.8,4.2,6,8.8,12.5,18,26,37,50];
 function dgSprite(){
   const img=new Image(); img.src=charAsset(S.sect,S.gender); return img;
 }
@@ -1964,8 +2004,9 @@ function startDungeon(mode){
     const d=mode==='god'?godDef(stage):bossDef(stage);
     DG.boss={ x:0, y:0, hp:d.hp, maxhp:d.hp, r:44, spd:d.spd, dmg:d.atk,
       color:d.c, kind:'boss', cd:0, name:d.name, skill:d.skill, c:d.c, lv:d.lv, skCd:4.2, wind:0, wx:0, wy:0 };
-  } else DG.quota=Math.min(16,4+Math.floor(DG.wave*0.9)+DG.ds.quota);
+  } else DG.quota=Math.min(24,5+Math.floor(DG.wave*1.1)+DG.ds.quota);
   dgOverlay('hide'); updateDgHud();
+  $('joy').classList.remove('on'); $('joyKnob').style.transform='';
   if(typeof setBgmTheme==='function') setBgmTheme(mode==='god'?'god':(mode==='boss'?'boss':'dungeon'));
   cancelAnimationFrame(DG._raf); DG._raf=requestAnimationFrame(dgLoop);
 }
@@ -2077,10 +2118,13 @@ function spawnMonster(){
   const pool=(DG.ds&&DG.ds.mobs)||MOB_TYPES.map(x=>x.id);
   const kid=pool[(DG.wave+DG.spawned+ri(0,pool.length-1))%pool.length];
   const t=MOB_TYPES.find(x=>x.id===kid)||MOB_TYPES[0];
-  /* V1.8 小怪全面降密度、降数值：数量少一半，气血/伤害增长放缓 */
-  const hp=Math.round((14+DG.wave*3.2)*(1+S.realm*0.45)*t.hp);
+  /* V1.9 副本小怪：气血/伤害按境界成长曲线同步抬升（不再线性 1+0.5r 导致后期秒怪），
+     数量与出怪频率小幅回抬；整体仍比本境妖王轻松，但挂机不再稳过。 */
+  const hs=MOB_HP_SCALE[clamp(S.realm,0,MOB_HP_SCALE.length-1)];
+  const ds=MOB_DMG_SCALE[clamp(S.realm,0,MOB_DMG_SCALE.length-1)];
+  const hp=Math.round((16+DG.wave*3.8)*hs*t.hp);
   DG.monsters.push({ x,y,hp,maxhp:hp,r:16+Math.min(6,DG.wave*0.28),
-    spd:(32+Math.min(28,DG.wave*1.1))*t.spd, dmg:(3+DG.wave*0.5)*t.dmg*(1+S.realm*0.9),
+    spd:(34+Math.min(30,DG.wave*1.15))*t.spd, dmg:(3.4+DG.wave*0.6)*ds*t.dmg,
     color:MCOLORS[(DG.wave+DG.spawned)%MCOLORS.length], kind:t.id, mobName:t.name, cd:0,
     skCd:rnd(0.9,2.6), wind:0, wx:0, wy:0 });
   DG.spawned++;
@@ -2112,7 +2156,7 @@ function dgUpdate(dt){
     const sp=(168+speedBonus()*140)*(DG.slow>0?0.62:1)*dt;
     DG.px=clamp(DG.px+dx*sp,28,DG.w-28); DG.py=clamp(DG.py+dy*sp,34,DG.h-28); }
   /* 出怪 */
-  if(DG.mode==='wave'&&DG.spawned<DG.quota){ DG.spawnT+=dt; if(DG.spawnT>0.95){ DG.spawnT=0; spawnMonster(); } }
+  if(DG.mode==='wave'&&DG.spawned<DG.quota){ DG.spawnT+=dt; if(DG.spawnT>0.70){ DG.spawnT=0; spawnMonster(); } }
   /* 玩家境界技能 + 自动法术 */
   updatePlayerSkills(dt);
   DG.atkT+=dt; if(DG.atkT>0.40){ DG.atkT=0; dgAutoAttack(); }
@@ -2203,21 +2247,46 @@ function dgDraw(){
     c.fillStyle='#fff'; c.font='bold 12px sans-serif'; c.shadowColor='rgba(0,0,0,.85)'; c.shadowBlur=5;
     c.fillText(DG.boss.name+' · '+DG.boss.skill,w/2,15); c.shadowBlur=0; }
 }
-/* 键盘与摇杆 */
+/* 键盘与自由摇杆：按住战斗区域任意处生成本地摇杆，拖动控方向，松手归零隐藏 */
 function bindDungeonInput(){
   window.addEventListener('keydown',e=>{ if(!DG) return; const k=e.key.toLowerCase(); DG.keys[k]=true;
     if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault(); });
   window.addEventListener('keyup',e=>{ if(!DG) return; DG.keys[e.key.toLowerCase()]=false; });
   window.addEventListener('resize',()=>{ if(DG&&CUR_SCREEN==='dungeon') dgResize(); });
-  const joy=$('joy'), knob=$('joyKnob'); let active=false, id=null;
-  const set=(e)=>{ if(!DG) return; const r=joy.getBoundingClientRect();
-    let dx=(e.clientX-(r.left+r.width/2))/(r.width/2), dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+  const arena=$('dgArena'), joy=$('joy'), knob=$('joyKnob');
+  let active=false, id=null, sx=0, sy=0, R=52;
+  const place=(e)=>{
+    const ar=arena.getBoundingClientRect();
+    const jx=clamp(e.clientX-ar.left,0,ar.width), jy=clamp(e.clientY-ar.top,0,ar.height);
+    joy.style.left=jx+'px'; joy.style.top=jy+'px';
+    R=clamp(Math.min(ar.width,ar.height)*0.16,40,66);
+  };
+  const set=(e)=>{
+    if(!DG) return;
+    let dx=(e.clientX-sx)/R, dy=(e.clientY-sy)/R;
     const l=Math.hypot(dx,dy); if(l>1){ dx/=l; dy/=l; }
-    DG.joy.dx=dx; DG.joy.dy=dy; knob.style.transform=`translate(${dx*32}px,${dy*32}px)`; };
-  joy.addEventListener('pointerdown',e=>{ active=true; id=e.pointerId; joy.setPointerCapture(e.pointerId); set(e); });
-  joy.addEventListener('pointermove',e=>{ if(active&&e.pointerId===id) set(e); });
-  const end=(e)=>{ if(active&&e.pointerId===id){ active=false; id=null; if(DG) DG.joy.dx=DG.joy.dy=0; knob.style.transform=''; } };
-  joy.addEventListener('pointerup',end); joy.addEventListener('pointercancel',end);
+    DG.joy.dx=dx; DG.joy.dy=dy;
+    const k=Math.max(18,R-24); knob.style.transform=`translate(${dx*k}px,${dy*k}px)`;
+  };
+  const end=(e)=>{
+    if(!active||(e&&e.pointerId!==undefined&&e.pointerId!==id)) return;
+    active=false; id=null;
+    if(DG){ DG.joy.dx=0; DG.joy.dy=0; }
+    joy.classList.remove('on'); knob.style.transform='';
+  };
+  arena.addEventListener('pointerdown',e=>{
+    if(!DG||DG.over||!DG.running) return;
+    if(e.target&&e.target.closest&&e.target.closest('#dgOverlay,button,.dg-center-tip')) return;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    active=true; id=e.pointerId; sx=e.clientX; sy=e.clientY;
+    place(e); joy.classList.add('on'); knob.style.transform='';
+    if(DG){ DG.joy.dx=0; DG.joy.dy=0; }
+    try{ arena.setPointerCapture(e.pointerId); }catch(err){}
+    if(e.cancelable) e.preventDefault();
+  });
+  arena.addEventListener('pointermove',e=>{ if(active&&e.pointerId===id) set(e); });
+  arena.addEventListener('pointerup',end); arena.addEventListener('pointercancel',end);
+  arena.addEventListener('lostpointercapture',end);
 }
 
 
