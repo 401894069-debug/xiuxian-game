@@ -230,10 +230,20 @@ img.avatar{display:block;height:100%;width:auto;object-fit:contain;image-renderi
 .boss-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid var(--line);border-radius:11px;background:#fff}
 .boss-row .bic{width:52px;height:52px;flex:none;border:1.5px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .boss-row .bic img{width:100%;height:100%;object-fit:contain}
+.boss-row .bic svg.ico{width:32px;height:32px}
 .boss-row .binfo{flex:1;min-width:0}
 .boss-row .binfo b{font-size:14px;font-family:var(--serif);letter-spacing:1px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .boss-row .bn{display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;border-radius:50%;background:var(--blue-l);color:var(--blue-d);font-size:10px}
 .boss-row .binfo small{display:block;font-size:11px;color:var(--dim);line-height:1.55;margin-top:2px}
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.stage-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:var(--serif);cursor:pointer}
+.stage-cell b{font-size:13px;letter-spacing:1px}
+.stage-cell small{font-size:10px;color:var(--dim)}
+.stage-cell.done{border-color:#8fd8aa;background:#eefaf2}
+.stage-cell.done small{color:#3f8f6b}
+.stage-cell.cur{border-color:var(--gold);background:#fff8e6;box-shadow:0 0 0 2px #ffd36e44}
+.stage-cell.cur small{color:#b07a1c}
+.stage-cell:disabled{opacity:.5;background:#f6f7f7;cursor:default}
 .q-badge{font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700}
 .skill-card{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1.5px solid var(--line);border-radius:11px;background:#fff;margin-bottom:8px}
 .skill-card.lock{background:#f6f7f7;opacity:.72}
@@ -802,16 +812,16 @@ const REALM_LAYERS = ['一层','二层','三层','四层','五层','六层','七
 function realmLayers(){ return REALM_LAYERS.slice(); }
 const REALMS = [
   { id:'lianqi',   name:'练气期', layers:realmLayers(), need:30,  clear:3,  color:'#79e6c0', desc:'引气入体，凡胎初蜕' },
-  { id:'zhuji',    name:'筑基期', layers:realmLayers(), need:60,  clear:5,  color:'#6aa9ff', desc:'筑下道基，可造聚灵阵' },
-  { id:'jiedan',   name:'结丹期', layers:realmLayers(), need:100,  clear:6,  color:'#ff9f4a', desc:'丹田凝丹，丹火自生' },
-  { id:'jindan',   name:'金丹期', layers:realmLayers(), need:160,  clear:6,  color:'#ffd36e', desc:'一粒金丹吞入腹，始知我命不由天' },
-  { id:'yuanying', name:'元婴期', layers:realmLayers(), need:240,  clear:7,  color:'#bb8cff', desc:'元婴出窍，寿元大增' },
-  { id:'fanxu',    name:'返虚期', layers:realmLayers(), need:340,  clear:7,  color:'#7fd4ff', desc:'炼神返虚，形神俱妙' },
-  { id:'dacheng',  name:'大成期', layers:realmLayers(), need:460,  clear:8,  color:'#ffb36e', desc:'道法大成，举手投足皆天威' },
-  { id:'huashen',  name:'化神期', layers:realmLayers(), need:600,  clear:8,  color:'#ff9e6e', desc:'神游太虚，一念千里' },
-  { id:'heti',     name:'合体期', layers:realmLayers(), need:760, clear:9,  color:'#ff8f7a', desc:'神形合一，与道相合' },
-  { id:'banshen',  name:'半神',   layers:realmLayers(), need:940, clear:9,  color:'#ff6f8f', desc:'半步神明，只差一线' },
-  { id:'chengshen',name:'成神',   layers:realmLayers(), need:1140, clear:10, color:'#ff8bc8', desc:'功德圆满，神位可期' },
+  { id:'zhuji',    name:'筑基期', layers:realmLayers(), need:60,  clear:3,  color:'#6aa9ff', desc:'筑下道基，可造聚灵阵' },
+  { id:'jiedan',   name:'结丹期', layers:realmLayers(), need:100,  clear:3,  color:'#ff9f4a', desc:'丹田凝丹，丹火自生' },
+  { id:'jindan',   name:'金丹期', layers:realmLayers(), need:160,  clear:3,  color:'#ffd36e', desc:'一粒金丹吞入腹，始知我命不由天' },
+  { id:'yuanying', name:'元婴期', layers:realmLayers(), need:240,  clear:3,  color:'#bb8cff', desc:'元婴出窍，寿元大增' },
+  { id:'fanxu',    name:'返虚期', layers:realmLayers(), need:340,  clear:3,  color:'#7fd4ff', desc:'炼神返虚，形神俱妙' },
+  { id:'dacheng',  name:'大成期', layers:realmLayers(), need:460,  clear:3,  color:'#ffb36e', desc:'道法大成，举手投足皆天威' },
+  { id:'huashen',  name:'化神期', layers:realmLayers(), need:600,  clear:3,  color:'#ff9e6e', desc:'神游太虚，一念千里' },
+  { id:'heti',     name:'合体期', layers:realmLayers(), need:760, clear:3,  color:'#ff8f7a', desc:'神形合一，与道相合' },
+  { id:'banshen',  name:'半神',   layers:realmLayers(), need:940, clear:3,  color:'#ff6f8f', desc:'半步神明，只差一线' },
+  { id:'chengshen',name:'成神',   layers:realmLayers(), need:1140, clear:3, color:'#ff8bc8', desc:'功德圆满，神位可期' },
 ];
 /* ============ V1.8 神界：成神之后接着打，逐位挑战诸神 ============
    一个存档同时只能有一个神位：每胜一位便「继承」其位，覆盖前一位；
@@ -915,6 +925,44 @@ const DUNGEON_STAGES = [
   { name:'神陨之墟', bg:'dungeon', mobs:['fox','ghost','golem','wolf'], tint:'#ff8bc8', quota:5,  desc:'神明陨落之地，万妖朝宗' },
 ];
 function dungeonStage(r){ return DUNGEON_STAGES[clamp(r===undefined?S.realm:r,0,DUNGEON_STAGES.length-1)]; }
+/* V1.13：主线副本按「突破所需符」定量——
+   一境之内需小层隔层符 5 张（一→二、三→四、五→六、七→八、九→十），跨大境再 1 张，故练气→筑基共 6 符；
+   每 1 符需打 3 关，因此每境主线秘境 = 本境所需符数 × 3 关：
+   练气→半神每处 18 关（6 符），成神处 15 关（5 符）。每 3 关掉 1 张突破符。
+   破境成神之前，须把练气→半神共 10 处主线秘境（180 关）全部打通。 */
+const STAGES_PER_RUNE = 3;
+function realmRunesNeeded(r){
+  r=clamp(r|0,0,REALMS.length-1); const R=REALMS[r];
+  let n=0;
+  for(let l=0;l<R.layers.length-1;l++){ if(l%2===0) n++; }   // 小层：隔层 1 符（与 breakCost 的 layer%2===0 一致）
+  if(r<REALMS.length-1) n++;                                   // 跨大境：再 1 符
+  return n;
+}
+function mainlineStages(r){ r=clamp(r|0,0,DUNGEON_STAGES.length-1); return realmRunesNeeded(r)*STAGES_PER_RUNE; }
+function mainlineProgress(r){ return clamp((((S&&S.mainline)||[])[r])|0, 0, mainlineStages(r)); }
+function dungeonUnlocked(st){ return st<=clamp(S.realm,0,DUNGEON_STAGES.length-1); }
+function mainlineCleared(st){ return mainlineProgress(st)>=mainlineStages(st); }   // 该处主线全部关卡打通
+function mainlineNeed(){ return REALMS.length-1; }              // 成神前须打通的十处（练气→半神）
+function mainlineStagesTotal(){ let n=0; for(let i=0;i<mainlineNeed();i++) n+=mainlineStages(i); return n; }
+function mainlineStagesDone(){ let n=0; for(let i=0;i<mainlineNeed();i++) n+=mainlineProgress(i); return n; }
+function mainlineDungeonsDone(){ let n=0; for(let i=0;i<mainlineNeed();i++) if(mainlineCleared(i)) n++; return n; }
+function mainlineAllCleared(){ for(let i=0;i<mainlineNeed();i++) if(!mainlineCleared(i)) return false; return true; }
+/* 下一次突破是否正是「半神十层 → 成神」这道门槛 */
+function chengshenGate(){ const R=realm(); return S.realm===REALMS.length-2 && S.layer>=R.layers.length-1; }
+/* 从当前进度修到「成神」还差几张突破符（已入成神境则为 0） */
+function runesToGod(){
+  if(!S || S.realm>=REALMS.length-1) return 0;
+  let n=0;
+  for(let r=S.realm; r<=REALMS.length-2; r++){
+    const R=REALMS[r], from=r===S.realm?S.layer:0;
+    for(let l=from; l<R.layers.length; l++){
+      if(l>=R.layers.length-1 || l%2===0) n++;   // 与 breakCost 同规则：隔层 1 符 + 跨大境 1 符
+    }
+  }
+  return n;
+}
+/* 已攒够修到成神所需的全部突破符（或已经成神）：主线秘境不再掉符，改掉装备盲盒 */
+function runeSurplus(){ return !S || S.realm>=REALMS.length-1 || (S.items|0)>=runesToGod(); }
 function equipTier(t){ return EQUIP_TIERS[clamp(t|0,0,EQUIP_TIERS.length-1)]; }
 function equipName(slot,t){ return equipTier(t).name+'·'+(EQUIP_NAMES[clamp(t|0,0,EQUIP_NAMES.length-1)][slot]||'法器'); }
 
@@ -1063,7 +1111,7 @@ function freshSave(nick,sect,gender,talents){
     realm:0, layer:0, prog:0, totalClicks:0,
     lingshi:140, jing:0, items:0, tongbi:30, shopStock:[], shopRolls:0,
     mats:{ lingcao:0, xuantie:12, lingdan:0, zhencai:0, yaodan:0 },
-    clears:0, clearProgress:0, bossKills:0, bossCleared:[],
+    clears:0, clearProgress:0, mainline:DUNGEON_STAGES.map(()=>0), bossKills:0, bossCleared:[],
     skillShards:0, skillLv:SKILL_SLOTS.map(()=>0),
     array:{ built:false, level:0 },
     equip:{ weapon:null, robe:null, jade:null, boots:null, hairpin:null, charm:null },
@@ -1109,6 +1157,10 @@ function loadGame(){
     S.nextEventYear=Number(o.nextEventYear)||S.year+4;
     S.tongbi=o.tongbi||0; S.shopStock=o.shopStock||[]; S.shopRolls=o.shopRolls||0;
     S.bossCleared=Array.isArray(o.bossCleared)?o.bossCleared:[];
+    S.mainline=DUNGEON_STAGES.map((_,i)=>clamp((Array.isArray(o.mainline)?o.mainline[i]:0)|0,0,mainlineStages(i)));
+    S.clearProgress=mainlineProgress(S.realm)%STAGES_PER_RUNE;
+    /* 规则加入前已成神的旧档，视为已打通全部主线 */
+    if(S.finished && !Array.isArray(o.mainline)){ for(let i=0;i<REALMS.length-1;i++) S.mainline[i]=mainlineStages(i); }
     S.skillShards=o.skillShards||0;
     S.skillLv=SKILL_SLOTS.map((_,i)=>Array.isArray(o.skillLv)?(o.skillLv[i]||0):0);
     if(upgraded) saveGame();
@@ -1143,6 +1195,8 @@ function breakCost(){
 function canBreak(){
   if(isMax()) return false;
   if(S.prog < realm().need) return false;
+  /* V1.13：成神硬门槛——先打通全部主线副本 */
+  if(chengshenGate() && !mainlineAllCleared()) return false;
   const c=breakCost(); return S.items>=c.item && S.jing>=c.jing;
 }
 /* ---------- V1.9 修为本位（十一境 × 十层）----------
@@ -1541,10 +1595,11 @@ function renderGame(){
 }
 function hudHTML(){
   const sec=sect(), R=realm(), c=breakCost();
+  const gateBlock=chengshenGate()&&!mainlineAllCleared();
   return `<div class="who"><div class="av">${charSVG({sect:S.sect,gender:S.gender,realm:S.realm,god:S.god.rank})}</div>
     <div><b>${S.nick}</b><small>${sec.name} · ${S.gender==='f'?'女修':'男修'}${godTitle()?' · '+godTitle():''} · 仙历 ${S.year} 年</small></div></div>
     <div class="realm-box"><div class="realm-top"><b style="color:${R.color}">${realmName()}</b>
-      <span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?' · <span class="jade-t">可突破</span>':''}</span></div>
+      <span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?(gateBlock?' · <span class="red-t">主线未通</span>':' · <span class="jade-t">可突破</span>'):''}</span></div>
       <div class="bar"><i style="width:${clamp(S.prog/R.need*100,0,100)}%;background:linear-gradient(90deg,${R.color}66,${R.color})"></i></div>
       <div class="stat-strip" id="statStrip"></div></div>
     <div class="res">
@@ -1561,7 +1616,7 @@ function updateGame(){
   const R=realm();
   const who=$('hud').querySelector('.who small'); if(who) who.textContent=`${sect().name} · ${S.gender==='f'?'女修':'男修'}${godTitle()?' · '+godTitle():''} · 仙历 ${S.year} 年`;
   const rt=$('hud').querySelector('.realm-top');
-  if(rt) rt.innerHTML=`<b style="color:${R.color}">${realmName()}</b><span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?' · <span class="jade-t">可突破</span>':''}</span>`;
+  if(rt) rt.innerHTML=`<b style="color:${R.color}">${realmName()}</b><span class="muted">${Math.min(S.prog,R.need)} / ${R.need}${S.prog>=R.need?(chengshenGate()&&!mainlineAllCleared()?' · <span class="red-t">主线未通</span>':' · <span class="jade-t">可突破</span>'):''}</span>`;
   const bar=$('hud').querySelector('.bar>i'); if(bar){ bar.style.width=clamp(S.prog/R.need*100,0,100)+'%'; bar.style.background=`linear-gradient(90deg,${R.color}66,${R.color})`; }
   const strip=$('statStrip');
   if(strip){ const st=statSnapshot(), g=breakGain();
@@ -1576,6 +1631,7 @@ function updateGame(){
   $('timeLog').innerHTML=S.logs.slice(0,8).map(l=>`<div class="${l.hl?'hl':''}">· 仙历 ${l.y} 年：${l.t}</div>`).join('')||'<div>· 仙历 1 年：你于洞府中盘膝坐下，开始修行。</div>';
   const b=$('breakBtn'), c=breakCost();
   if(isMax()){ b.textContent=S.finished?'入 神 界':'已 至 顶 境'; b.disabled=!S.finished; b.classList.add('ready'); }
+  else if(chengshenGate()&&!mainlineAllCleared()){ b.textContent=`主线未通 ${mainlineStagesDone()}/${mainlineStagesTotal()}`; b.disabled=true; b.classList.remove('ready'); }
   else if(canBreak()){ b.textContent=c.major?`破境 · 符 ${c.item} / 晶元 ${c.jing}`:(c.item?`突破 · 符 ${c.item}${c.jing?` / 晶元 ${c.jing}`:''}`:(c.jing?`突破 · 晶元 ${c.jing}`:'突破 · 水到渠成')); b.disabled=false; b.classList.add('ready'); }
   else { b.textContent=S.prog>=R.need?(c.item?`需符${c.item}${c.jing?`·晶元${c.jing}`:''}`:`需晶元${c.jing}`):'修为未满'; b.disabled=true; b.classList.remove('ready'); }
 }
@@ -1884,7 +1940,7 @@ function arrayJing(){ if(!S.array.built) return 0; return 0.32*jingBonus(); }
 /* ---------- 境界图鉴 ---------- */
 function openCodex(){
   const m=openModal('境界 · 修行谱','',`<button class="btn ghost" id="cdClose">关闭</button>`);
-  let h=`<p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 12px">共 ${REALMS.length} 重大境：${REALMS.map(r=>r.name).join('、')}。每境十层（一层→十层）；练气每层 ${REALMS[0].need} 次点击，其后每层 ${REALMS[1].need}→${REALMS[REALMS.length-1].need} 修为。小层突破<b>隔层需 1 张突破符</b>（一层→二层、三层→四层……），<b>跨大境界突破也需 1 张</b>（由本境秘境每 ${realm().clear} 关发放，妖王也掉，坊市可购）。</p>`;
+  let h=`<p class="muted" style="font-size:12px;line-height:1.8;margin:0 0 12px">共 ${REALMS.length} 重大境：${REALMS.map(r=>r.name).join('、')}。每境十层（一层→十层）；练气每层 ${REALMS[0].need} 次点击，其后每层 ${REALMS[1].need}→${REALMS[REALMS.length-1].need} 修为。小层突破<b>隔层需 1 张突破符</b>（一层→二层、三层→四层……），<b>跨大境界突破也需 1 张</b>；主线秘境<b>每 ${STAGES_PER_RUNE} 关掉 1 张</b>（关卡数按本境所需符数定量，符 ${realmRunesNeeded(0)} 张即 ${mainlineStages(0)} 关），妖王也掉，坊市可购；攒够成神所需符后主线改掉装备盲盒。<br><b class="gold-t">成神条件</b>：半神十层破境前，须将练气→${REALMS[REALMS.length-2].name}共 ${mainlineNeed()} 处主线秘境（${mainlineStagesTotal()} 关）全部打通；神陨之墟在成神后开放。</p>`;
   const st=statSnapshot(), g=breakGain();
   h+=`<div class="mini-card" style="margin-bottom:10px;border-color:var(--gold)"><b>道行 · 当前数值</b><p>
     攻击 <b class="blue-t">${st.atk}</b>　气血 <b class="blue-t">${st.hp}</b>　减伤 ${(st.def*100).toFixed(0)}%　身法 +${(st.speed*100).toFixed(0)}%<br>
@@ -1902,7 +1958,7 @@ function openCodex(){
   h+=REALMS.map((r,i)=>{ const ds=DUNGEON_STAGES[i], bs=BOSS_STAGES[i];
     return `<div class="mini-card" style="margin-bottom:8px;border-color:${i===S.realm?r.color+'88':'var(--line)'}">
     <div style="display:flex;justify-content:space-between"><b style="color:${r.color}">${r.name}${i===S.realm?' · 当前':''}</b><span class="tag">${r.layers.length} 层 · ${r.need} 修为/层</span></div>
-    <p>${r.desc}<br>小层：${r.layers.join(' / ')}（隔层需 1 突破符）　·　秘境每 ${r.clear} 关得 1 突破符<br>
+    <p>${r.desc}<br>小层：${r.layers.join(' / ')}（隔层需 1 突破符）　·　主线秘境 ${mainlineStages(i)} 关（${realmRunesNeeded(i)} 符 × ${STAGES_PER_RUNE} 关，每 ${STAGES_PER_RUNE} 关得 1 符，已破 ${mainlineProgress(i)}/${mainlineStages(i)}）<br>
     <b style="color:${ds.tint}">秘境「${ds.name}」</b>：${ds.desc}<br>
     <b style="color:${bs.c}">妖王「${bs.name}」</b>：${fmt(bs.hp)} 气血 · ${bs.atk} 攻 · ${bs.skill}${S.bossCleared.includes(i)?' · <span class="jade-t">已伏诛</span>':''}</p></div>`; }).join('');
   h+=`<div class="mini-card"><b>神界 · 诸神</b><p>${GOD_NAMES.join(' → ')}<br>成神后逐位挑战，胜者继承神位；一档一尊，打完最后一位以最终神位结算，转世额外 +3 天赋。</p></div>`;
@@ -1916,6 +1972,7 @@ function doBreak(){
   if(!canBreak()){
     const c=breakCost(), R=realm();
     if(S.prog<R.need) toast('修为未满',true);
+    else if(chengshenGate()&&!mainlineAllCleared()) toast(`欲成神，须先打通全部主线副本（还差 ${mainlineStagesTotal()-mainlineStagesDone()} 关 · 已通 ${mainlineDungeonsDone()}/${mainlineNeed()} 处）`,true);
     else if(S.items<c.item) toast(c.major?'突破符不足：跨大境界需 1 张突破符':'突破符不足：本次小层突破需 1 张突破符',true);
     else toast(`晶元不足：还差 ${Math.max(0,Math.ceil(c.jing-S.jing))} 晶元`,true);
     return;
@@ -1985,7 +2042,7 @@ function openGod(){
           <b style="color:${cur?'var(--gold)':(done?'#5fa886':'var(--dim)')}">${i+1}. ${g.title} ${done?'✓':(cur?'· 可挑战':'')}</b>
           <p>${g.desc}<br>${fmt(g.hp)} 气血 · ${g.atk} 攻 · ${g.skill}</p></div>`;
       }).join('')+`</div>`;
-    if(!S.finished) h+=`<p class="red-t" style="font-size:12px;margin-top:12px">尚未成神，需一路突破至成神境方可入神界。</p>`;
+    if(!S.finished) h+=`<p class="red-t" style="font-size:12px;margin-top:12px">尚未成神，需一路突破至成神境方可入神界；成神前须先将 ${mainlineNeed()} 处主线秘境（${mainlineStagesTotal()} 关）全部打通（现 ${mainlineDungeonsDone()}/${mainlineNeed()} 处 · ${mainlineStagesDone()}/${mainlineStagesTotal()} 关）。</p>`;
     else if(nx>=0) h+=`<button class="btn gold" id="gdFight" style="margin-top:14px;width:100%">挑战下一位 · ${godDef(nx).name}</button>`;
     else h+=`<p class="jade-t" style="font-size:12px;margin-top:12px">诸神皆伏 · 最终神位「${godTitle()}」已定，转世时额外 +3 天赋。</p>`;
     /* 转世攒下的天赋点，随时可在此投进当前存档，避免点数「看不见」 */
@@ -2042,8 +2099,8 @@ function onNewYear(){
 let DG=null;
 const MCOLORS=['#7fe0a8','#8fb4ff','#c79bff','#ffcf7a','#ff8f7a','#7fe6e0'];
 /* 副本小怪随境界成长系数（与十一境玩家的攻击/气血曲线同步） */
-const MOB_HP_SCALE =[1,1.7,2.8,4.3,6.5,9.8,15,23,34,50,72];
-const MOB_DMG_SCALE=[1,2,2.8,4.2,6,8.8,12.5,18,26,37,50];
+const MOB_HP_SCALE =[1,1.7,3.0,5.2,8.6,14,23,37,58,90,130];
+const MOB_DMG_SCALE=[1,2,2.8,4.4,6.6,10,15,23,35,52,72];
 function dgSprite(){
   const img=new Image(); img.src=charAsset(S.sect,S.gender); return img;
 }
@@ -2081,21 +2138,83 @@ function openBossList(){
   $('blClose').onclick=closeModal;
 }
 function tryBoss(){ if(!S) return; openBossList(); }
+/* V1.13：主线副本入口——竖列各境秘境；每处关卡数 = 本境突破所需符 × 3 关；
+   每 3 关得 1 张突破符；成神前须把前 10 处（180 关）全部打通。
+   已到境界都可重入，已破的关可重刷；攒够成神所需符后，每 3 关改掉装备盲盒。 */
+function openDungeonList(){
+  if(!S) return;
+  const m=openModal('主线秘境 · 各境秘境','',`<button class="btn ghost" id="dlClose">关闭</button>`);
+  const need=mainlineNeed(), dDone=mainlineDungeonsDone(), sDone=mainlineStagesDone(), sAll=mainlineStagesTotal();
+  let h=`<p class="muted" style="font-size:12px;line-height:1.85;margin:0 0 10px">主线副本共 ${DUNGEON_STAGES.length} 处秘境，一境一处；<b>每处关卡数 = 本境突破所需符 × ${STAGES_PER_RUNE} 关</b>（练气→半神各 ${mainlineStages(0)} 关，成神 ${mainlineStages(REALMS.length-1)} 关），每 ${STAGES_PER_RUNE} 关得 1 张突破符。<b>成神前须将练气→${REALMS[REALMS.length-2].name}共 ${need} 处（${sAll} 关）全部打通</b>；神陨之墟在成神后开放。<br><span class="${sDone>=sAll?'jade-t':'gold-t'}">主线进度 ${dDone} / ${need} 处 · ${sDone} / ${sAll} 关</span>${S.realm>=REALMS.length-1||runeSurplus()?'　·　已攒够成神所需符，主线改为掉落装备盲盒':''}</p><div class="boss-list">`;
+  DUNGEON_STAGES.forEach((ds,i)=>{
+    const unlocked=dungeonUnlocked(i), cleared=mainlineCleared(i), cur=i===S.realm, req=i<need;
+    const prog=mainlineProgress(i), total=mainlineStages(i);
+    const tag=cleared?'<span class="tag jade-t">已打通</span>':(unlocked?`<span class="tag gold-t">${prog}/${total} 关</span>`:`<span class="tag">未至${REALMS[i].name}</span>`);
+    const btn=unlocked?`<button class="btn ${cleared?'':'gold'} sm" data-dg="${i}">${cleared?'重刷':'进入'}</button>`:'';
+    h+=`<div class="boss-row" style="border-color:${cur?'var(--gold)':(unlocked&&!cleared?REALMS[i].color+'99':'var(--line)')}">
+      <div class="bic" style="background:${ds.tint}1f;border-color:${ds.tint}66">${icon('clears','',i)}</div>
+      <div class="binfo"><b><span class="bn">${i+1}</span> <span style="color:${unlocked?ds.tint:'var(--dim)'}">${ds.name}</span> ${cur?'<span class="tag gold-t">本境</span>':''} ${tag}</b>
+        <small>${REALMS[i].name} · ${total} 关（符 ${realmRunesNeeded(i)} 张 × ${STAGES_PER_RUNE}）· 已破 ${prog}/${total}${req?'':' · 成神后开放'}</small></div>${btn}</div>`;
+  });
+  h+='</div>';
+  m.body.innerHTML=h;
+  m.body.querySelectorAll('[data-dg]').forEach(el=>el.onclick=()=>{
+    const st=Number(el.dataset.dg);
+    if(!dungeonUnlocked(st)) return;
+    openStageList(st);
+  });
+  $('dlClose').onclick=closeModal;
+}
+/* 单处秘境的关卡列表：已破可重刷、下一关可挑战、更后面的未解锁 */
+function openStageList(r){
+  if(!S) return;
+  if(!dungeonUnlocked(r)){ toast(`未至${REALMS[r].name}，此秘境尚未开放`,true); return; }
+  const ds=DUNGEON_STAGES[r], total=mainlineStages(r), prog=mainlineProgress(r), cleared=prog>=total;
+  const m=openModal(`主线秘境 · ${ds.name}`,'',`<button class="btn ghost" id="slBack">返回秘境谱</button>`);
+  const surplus=S.realm>=REALMS.length-1||runeSurplus();
+  let h=`<p class="muted" style="font-size:12px;line-height:1.85;margin:0 0 10px">${REALMS[r].name} · ${ds.desc}<br>共 <b>${total} 关</b>（本境突破需符 ${realmRunesNeeded(r)} 张 × ${STAGES_PER_RUNE} 关）· 已破 <b class="${cleared?'jade-t':'gold-t'}">${prog} / ${total}</b> · 每 ${STAGES_PER_RUNE} 关${surplus?'改掉装备盲盒（已攒够成神所需符）':'得 1 张突破符'}</p>`;
+  if(cleared) h+=`<p class="jade-t" style="font-size:12px;margin:0 0 10px">本处主线已全部打通，可重刷任意一关。</p>`;
+  if(prog<total) h+=`<button class="btn gold" id="slNext" style="width:100%;margin-bottom:10px">继续 · 第 ${prog+1} 关</button>`;
+  h+=`<div class="stage-grid">`;
+  for(let k=1;k<=total;k++){
+    const done=k<=prog, cur=k===prog+1, lock=k>prog+1;
+    const st=done?'已破':(cur?'当前':'未解锁');
+    h+=`<button class="stage-cell ${done?'done':''} ${cur?'cur':''}" data-st="${k}" ${lock?'disabled':''}><b>第 ${k} 关</b><small>${st}${k%STAGES_PER_RUNE===0&&!lock?(surplus?' · 盒':' · 符'):''}</small></button>`;
+  }
+  h+=`</div>`;
+  m.body.innerHTML=h;
+  const go=(k)=>{ closeModal(); transitionTo('入 秘 境',`${ds.name} · 第 ${k} 关`,()=>startDungeon('wave',r,k)); };
+  if($('slNext')) $('slNext').onclick=()=>go(prog+1);
+  m.body.querySelectorAll('[data-st]').forEach(el=>el.onclick=()=>{ if(!el.disabled) go(Number(el.dataset.st)); });
+  $('slBack').onclick=()=>openDungeonList();
+}
+function tryDungeon(){ if(!S) return; openDungeonList(); }
 function tryGod(){
   const st=godStageOpen();
   if(st<0){ toast(S.god.rank>=GOD_STAGES.length?'诸神已定，可散去道果':'成神后方可入神界',true); return; }
   transitionTo('神 界',godDef(st).name+' · 夺其神位',()=>startDungeon('god'));
 }
-function startDungeon(mode, stageArg){
+function startDungeon(mode, stageArg, waveArg){
   if(!S) return;
+  const wst = mode==='wave' ? clamp(stageArg===undefined||stageArg===null?S.realm:stageArg|0, 0, DUNGEON_STAGES.length-1) : -1;
+  if(mode==='wave' && wst>S.realm){ toast(`未至${REALMS[wst].name}，此秘境尚未开放`,true); return; }
+  let wns=-1, wMax=0, wReplay=false;
+  if(mode==='wave'){
+    wMax=mainlineStages(wst);
+    const prog=mainlineProgress(wst);
+    wns=(waveArg===undefined||waveArg===null)?Math.min(prog+1,wMax):clamp(waveArg|0,1,wMax);
+    if(wns>prog+1){ toast(`需先打通第 ${prog+1} 关`,true); return; }
+    wReplay=wns<=prog;
+  }
   const stage=mode==='boss'?(stageArg===undefined||stageArg===null?bossStageOpen():clamp(stageArg|0,0,BOSS_STAGES.length-1))
-    :(mode==='god'?godStageOpen():-1);
+    :(mode==='god'?godStageOpen():wst);
   if(mode==='boss'&&stage<0){ toast(bossStatusText(),true); return; }
   if(mode==='boss'&&bossCleared(stage)){ toast(bossDef(stage).name+' 已伏诛',true); openBossList(); return; }
   if(mode==='god'&&stage<0){ toast(S.god.rank>=GOD_STAGES.length?'诸神已定，可散去道果':'成神后方可入神界',true); return; }
   const arena=$('dgArena'), cv=$('arenaCanvas');
   const artIdx=mode==='boss'?stage:(mode==='god'?(GOD_ART[stage]!==undefined?GOD_ART[stage]:stage):-1);
-  DG={ mode, wave:mode==='wave'?(S.clears+1):(stage+1), stage, ds:dungeonStage(), quota:0, spawned:0, spawnT:0,
+  DG={ mode, wave:mode==='wave'?wns:(stage+1), stage, maxStage:mode==='wave'?wMax:0, replay:wReplay,
+       ds:(mode==='wave'?dungeonStage(wst):dungeonStage()), quota:0, spawned:0, spawnT:0,
        monsters:[], shots:[], mobShots:[], warnings:[], skFx:[], fx:[], sparks:[],
        px:0, py:0, hp:maxHp(), maxhp:maxHp(), atkT:0,
        boss:null, over:false, running:true, keys:{}, joy:{dx:0,dy:0}, img:dgSprite(), mobImgs:preloadMobs(artIdx),
@@ -2104,9 +2223,9 @@ function startDungeon(mode, stageArg){
        poison:null, slow:0, guard:0 };
   showScreen('dungeon');
   $('dgBg').src=bgAsset(mode==='wave'?DG.ds.bg:'boss');
-  $('dgBg').style.filter=mode==='wave'?`saturate(1.06) sepia(.08) hue-rotate(${Math.round(S.realm*13-20)}deg)`:
+  $('dgBg').style.filter=mode==='wave'?`saturate(1.06) sepia(.08) hue-rotate(${Math.round(stage*13-20)}deg)`:
     (mode==='god'?`saturate(1.3) hue-rotate(${stage*52}deg) brightness(1.06)`:`saturate(1.1) hue-rotate(${stage*26-20}deg)`);
-  $('dgTitle').textContent = mode==='wave'?`${DG.ds.name} · 第 ${DG.wave} 关`:
+  $('dgTitle').textContent = mode==='wave'?`${DG.ds.name} · 第 ${DG.wave} 关${wReplay?'（重刷）':''}`:
     (mode==='god'?`神界 · ${godDef(stage).name}`:`BOSS · ${bossDef(stage).name}`);
   $('dgTip').textContent = mode==='wave'?DG.ds.desc:(mode==='god'?godDef(stage).desc:'');
   if(mode!=='wave'){
@@ -2165,14 +2284,18 @@ function dgOverWin(){
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
       <button class="btn gold" id="dgBack">回洞府</button></div>`;
   } else {
-    btns=`<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-      <button class="btn gold" id="dgNext">接着打 · ${DG.ds.name} 第 ${S.clears+1} 关</button>
-      <button class="btn ghost" id="dgBack">回洞府</button></div>`;
+    const canNext=DG.wave<DG.maxStage;
+    const tip=DG.wave>=DG.maxStage?`「${DG.ds.name}」主线全部 ${DG.maxStage} 关已打通，可重刷任意一关`:`${DG.ds.name} 进度 ${mainlineProgress(DG.stage)} / ${DG.maxStage} 关`;
+    btns=`<p class="muted" style="font-size:12px">${tip}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      ${canNext?`<button class="btn gold" id="dgNext">接着打 · 第 ${DG.wave+1} 关</button>`:''}
+      <button class="btn ${canNext?'ghost':'gold'}" id="dgBack">回洞府</button></div>`;
   }
   dgOverlay(`<h2>${DG.mode==='god'?'神位继承':(DG.mode!=='wave'?'妖王伏诛':'此关已破')}</h2>
     <p id="dgRewardText" style="color:var(--jade);max-width:420px"></p>${btns}`);
-  $('dgRewardText').innerText=DG.rewardText||'';
-  if($('dgNext')) $('dgNext').onclick=()=>startDungeon('wave');
+  /* 奖励文案含 <br>/<b> 排版（妖王、神明、主线全通提示），需按 HTML 渲染 */
+  $('dgRewardText').innerHTML=DG.rewardText||'';
+  if($('dgNext')){ const st=DG.stage, nw=DG.wave+1; $('dgNext').onclick=()=>startDungeon('wave',st,nw); }
   if($('dgGodNext')) $('dgGodNext').onclick=()=>startDungeon('god');
   $('dgBack').onclick=dgExit;
 }
@@ -2180,17 +2303,38 @@ function dgOverLose(){
   DG.over=true; DG.running=false; sfx('fail');
   dgOverlay(`<h2 style="color:var(--red)">力 竭</h2><p>气血见底，被逼出了秘境。<br>先前捡的东西还在。</p>
    <div style="display:flex;gap:10px"><button class="btn ghost" id="dgBack2">回洞府调息</button><button class="btn" id="dgRetry">再试一次</button></div>`);
-  $('dgBack2').onclick=dgExit; $('dgRetry').onclick=()=>startDungeon(DG.mode);
+  $('dgBack2').onclick=dgExit;
+  $('dgRetry').onclick=()=>{ const m=DG.mode, st=DG.stage, wv=DG.wave; startDungeon(m, m==='god'?undefined:st, m==='wave'?wv:undefined); };
 }
 function waveReward(){
-  const R=realm();
-  S.clears++; S.clearProgress++;
-  const ls=Math.round(24+DG.wave*7), yd=1+Math.floor(DG.wave/3);
-  S.lingshi+=ls; S.mats.yaodan+=yd; S.jing+=6+DG.wave; S.tongbi+=12+DG.wave*2;
-  let t=`获得 灵石 +${ls} · 妖丹 +${yd} · 晶元 +${6+DG.wave} · 铜币 +${12+DG.wave*2}`;
+  const st=DG.stage, k=DG.wave, max=DG.maxStage;
+  if(!Array.isArray(S.mainline)) S.mainline=DUNGEON_STAGES.map(()=>0);
+  const prog=clamp(S.mainline[st]|0,0,max);
+  const adv=k===prog+1;                       /* 首次打通本关；重刷不加进度、不掉符盒 */
+  if(adv){ S.mainline[st]=k; S.clearProgress=k%STAGES_PER_RUNE; }
+  S.clears++;
+  const ls=Math.round(24+k*7), yd=1+Math.floor(k/3);
+  S.lingshi+=ls; S.mats.yaodan+=yd; S.jing+=6+k; S.tongbi+=12+k*2;
+  let t=`获得 灵石 +${ls} · 妖丹 +${yd} · 晶元 +${6+k} · 铜币 +${12+k*2}`;
   if(Math.random()<0.28){ const it=genEquip(); gainEquip(it); t+=` · ${QUALITIES.find(q=>q.id===it.q).name}${it.name}`; }
-  if(S.clearProgress>=R.clear){ S.clearProgress=0; S.items++; t+=` · 突破符 +1`; addLog(`连着破了 ${R.clear} 关，掉了一张突破符。`,true); }
-  DG.rewardText=t; addLog(`第 ${S.clears} 关过了，捡了些东西。`,false); saveGame();
+  if(adv && k%STAGES_PER_RUNE===0){
+    if(runeSurplus()){
+      /* V1.13：已攒够成神所需突破符（或已成神），主线不再掉符，改掉装备盲盒 */
+      const it=genEquip(); gainEquip(it);
+      t+=` · 装备盲盒开出 ${QUALITIES.find(q=>q.id===it.q).name}${it.name}`;
+      addLog(`主线第 ${k} 关奖励化作装备盲盒：${it.name}。`,true);
+    } else { S.items++; t+=` · 突破符 +1`; addLog(`主线第 ${k} 关，掉了一张突破符。`,true); }
+  }
+  if(adv){
+    const doneStages=k, allHere=doneStages>=max;
+    t=`打通「${DG.ds.name}」第 ${k} 关（${doneStages}/${max}）${allHere?' · 本处主线全部打通':''}<br>`+t;
+    if(allHere){
+      t+=`<br><b class="gold-t">「${DG.ds.name}」全部 ${max} 关已通！</b>`;
+      if(st<mainlineNeed()&&mainlineAllCleared()) t+=`<b class="gold-t"> 十处主线皆通，可破境成神！</b>`;
+      addLog(`主线秘境「${DG.ds.name}」全部 ${max} 关打通。`,true);
+    }
+  } else t=`重刷「${DG.ds.name}」第 ${k} 关<br>`+t;
+  DG.rewardText=t; saveGame();
 }
 function bossReward(){
   const st=DG.stage;
@@ -2233,8 +2377,10 @@ function spawnMonster(){
   const t=MOB_TYPES.find(x=>x.id===kid)||MOB_TYPES[0];
   /* V1.9 副本小怪：气血/伤害按境界成长曲线同步抬升（不再线性 1+0.5r 导致后期秒怪），
      数量与出怪频率小幅回抬；整体仍比本境妖王轻松，但挂机不再稳过。 */
-  const hs=MOB_HP_SCALE[clamp(S.realm,0,MOB_HP_SCALE.length-1)];
-  const ds=MOB_DMG_SCALE[clamp(S.realm,0,MOB_DMG_SCALE.length-1)];
+  /* 小怪随所在主线秘境的境界成长（回补旧秘境时按旧境强度，不按当前境界压人） */
+  const mr = (DG.mode==='wave'&&DG.stage>=0) ? DG.stage : S.realm;
+  const hs=MOB_HP_SCALE[clamp(mr,0,MOB_HP_SCALE.length-1)];
+  const ds=MOB_DMG_SCALE[clamp(mr,0,MOB_DMG_SCALE.length-1)];
   const hp=Math.round((16+DG.wave*3.8)*hs*t.hp);
   DG.monsters.push({ x,y,hp,maxhp:hp,r:16+Math.min(6,DG.wave*0.28),
     spd:(34+Math.min(30,DG.wave*1.15))*t.spd, dmg:(3.4+DG.wave*0.6)*ds*t.dmg,
@@ -2782,7 +2928,7 @@ function init(){
     updateGame(); saveGame();
   };
   $('breakBtn').onclick=doBreak;
-  $('dungeonBtn').onclick=()=>transitionTo('入 秘 境',dungeonStage().name+' · 妖物从四面来',()=>startDungeon('wave'));
+  $('dungeonBtn').onclick=tryDungeon;
   $('bossBtn').onclick=tryBoss;
   $('dgExit').onclick=dgExit;
   $('homeBack').onclick=()=>transitionTo('回 洞 府','改日再来',()=>{ setSceneBg('main'); showScreen('game'); renderGame(); saveGame(); });
